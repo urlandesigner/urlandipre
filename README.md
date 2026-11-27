@@ -1,8 +1,12 @@
-# urlandipre.com — clone estático
+# Portfólio de Urlan Dipré
 
-Clone do site original (Hostinger Website Builder), em HTML/CSS estático.
+A tag `v1` guarda a versão anterior do site em HTML e CSS. A branch `v2` contém o novo portfólio em Astro, com páginas em português e inglês.
 
-- Abra `index.html` direto no navegador, ou sirva a pasta: `python3 -m http.server`
-- Páginas PT na raiz, EN em `en/`
-- `assets/css` estilos · `assets/fonts` fontes · `assets/img` imagens · `assets/js/site.js` interações
-- `site.js` recria: animação de entrada ao rolar, menu mobile, seletor PT/EN, altura dos divisores e o formulário de contato (abre o e-mail via `mailto:`)
+## Rodar a v2 localmente
+
+```sh
+npm ci
+npm run dev
+```
+
+Para gerar o site estático em `dist/`, execute `npm run build`. Use `npm run preview` para conferir esse build localmente.

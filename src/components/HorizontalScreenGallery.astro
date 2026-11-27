@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  title: string;
+  hint: string;
+  screens: ImageMetadata[];
+  captions: string[];
+}
+
+const { title, hint, screens, captions } = Astro.props;
+---
+
+<section class="section section--ruled rail-section" data-rail-section>
+  <div class="wrap section-head">
+    <h2 class="h2" data-token="type / xl">{title}</h2>
+    <p class="muted small" data-rail-hint>{hint}</p>
+  </div>
+
+  <div class="wrap" aria-hidden="true">
+    <div class="rail-progress"><i data-rail-progress></i></div>
+  </div>
+
+  <div class="rail" data-rail data-lenis-prevent tabindex="0" role="region" aria-label={title}>
+    {screens.map((img, index) => (
+      <figure>
+        <Image
+          src={img}
+          alt={captions[index] ?? ""}
+          widths={[304, 608]}
+          sizes="19rem"
+          loading="lazy"
+        />
+        <figcaption>
+          <b>{String(index + 1).padStart(2, "0")} / {screens.length}</b>
+          {captions[index]}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,159 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import HorizontalScreenGallery from "../components/HorizontalScreenGallery.astro";
+import { routes, t, type Lang } from "../data/site";
+import { cases, caseOrder, caseTone, type CaseKey } from "../data/cases";
+import cpCapa from "../assets/compropay/capa.webp";
+import cpHome from "../assets/compropay/tela-home.webp";
+import cpPix from "../assets/compropay/tela-pix.webp";
+import cpChat from "../assets/compropay/tela-chat.webp";
+import cpMosaico from "../assets/compropay/mosaico.webp";
+import cpDs from "../assets/compropay/ds.webp";
+import xbCapa from "../assets/xbox/capa.webp";
+import xbHandoff from "../assets/xbox/handoff.webp";
+
+interface Props { lang: Lang; id: CaseKey }
+const { lang, id } = Astro.props;
+const s = t(lang);
+const c = cases[id][lang];
+const nextId = caseOrder[(caseOrder.indexOf(id) + 1) % caseOrder.length];
+const next = cases[nextId][lang];
+
+const xbScreens = Object.entries(import.meta.glob<{ default: ImageMetadata }>("../assets/xbox/tela-*.webp", { eager: true }))
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, m]) => m.default);
+
+const cover = id === "compropay" ? cpCapa : xbCapa;
+const shots = id === "compropay" ? [cpHome, cpPix, cpChat] : [];
+const wides = id === "compropay" ? [cpMosaico, cpDs] : [xbHandoff];
+---
+
+<Base lang={lang} page={id} title={c.metaTitle} description={c.metaDescription} type="article">
+  <article>
+    <header class="wrap case-head">
+      <p class="crumb">
+        <a href={routes.projects[lang]}>{s.caseUi.back}</a>
+        <span aria-hidden="true">/</span>
+        <span>{s.caseUi.kind}</span>
+      </p>
+      <h1 class="h1" data-token="type / 2xl">{c.title}</h1>
+      <p class="lede">{c.summary}</p>
+      <dl class="case-facts">
+        {c.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+      </dl>
+      <div class="case-cover" style={`--tone:${caseTone[id]}`}>
+        <Image src={cover} alt={c.coverAlt} widths={[720, 1080, 1440]} sizes="(min-width: 90rem) 84rem, 94vw" loading="eager" fetchpriority="high" />
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap case-block">
+        <h2 class="h2" data-token="type / xl">{c.context.h}</h2>
+        <div class="prose"><p>{c.context.p}</p></div>
+      </div>
+    </section>
+
+    <section class="section section--ruled">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2" data-token="type / xl">{c.decisions.h}</h2>
+          {c.decisions.lede && <p class="muted">{c.decisions.lede}</p>}
+        </div>
+        <div class="decisions">
+          {
+            c.decisions.items.map((d) => (
+              <div class="decision">
+                <h3 class="h3">{d.h}</h3>
+                <p>{d.p}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    {
+      id === "compropay" ? (
+        <section class="section section--ruled">
+          <div class="wrap">
+            <h2 class="h2" style="margin-bottom: var(--space-5)" data-token="type / xl">{c.screens.h}</h2>
+            <div class="shots">
+              {shots.map((img, i) => (
+                <figure class="shot">
+                  <div class="shot__frame" data-token="surface + radius × 2">
+                    <Image src={img} alt={c.screens.captions[i]} widths={[320, 544]} sizes="17rem" />
+                  </div>
+                  <figcaption>{c.screens.captions[i]}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : (
+        <HorizontalScreenGallery
+          title={c.screens.h}
+          hint={s.caseUi.gallery}
+          screens={xbScreens}
+          captions={c.screens.captions}
+        />
+      )
+    }
+
+    {
+      c.cut && (
+        <section class="section section--ruled">
+          <div class="wrap">
+            <div class="cut">
+              <h2 class="h2" data-token="type / xl">{c.cut.h}</h2>
+              <p>{c.cut.p}</p>
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="section section--ruled">
+      <div class="wrap case-block">
+        <h2 class="h2" data-token="type / xl">{c.system.h}</h2>
+        <div class="prose"><p>{c.system.p}</p></div>
+      </div>
+      <div class="wrap" style="margin-top: var(--space-5)">
+        <div class:list={{ pair: wides.length > 1 }}>
+          {
+            wides.map((img, i) => (
+              <div class="wide reveal-media">
+                <Image src={img} alt={c.system.alt[i]} widths={[720, 1200, 1920]} sizes={wides.length > 1 ? "(min-width: 60rem) 45vw, 94vw" : "94vw"} />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ruled">
+      <div class="wrap case-block">
+        <h2 class="h2" data-token="type / xl">{c.validation.h}</h2>
+        <div>
+          <p class="prose" style="margin-bottom: var(--space-4)">{c.validation.p}</p>
+          <ul class="checks">{c.validation.items.map((it) => <li>{it}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    {
+      c.note && (
+        <div class="wrap">
+          <p class="case-note">{c.note}</p>
+        </div>
+      )
+    }
+
+    <div class="wrap">
+      <a class="next-case" href={routes[nextId][lang]}>
+        <span class="muted">{s.caseUi.next}</span>
+        <span class="h1">{next.title}</span>
+      </a>
+    </div>
+  </article>
+</Base>

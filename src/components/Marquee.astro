@@ -1,0 +1,28 @@
+---
+/* Faixa que corre em loop e cresce com o scroll. */
+import { routes, t, type Lang } from "../data/site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang).marquee;
+const items = Array.from({ length: 4 });
+---
+
+<section class="marquee" data-marquee>
+  <a class="marquee__link" href={routes.about[lang]} data-chip={s.chip}>
+    <span class="sr-only">{s.text}: {s.chip}</span>
+    <span class="marquee__zoom" data-marquee-zoom aria-hidden="true">
+      <span class="marquee__track">
+        {[0, 1].map(() => (
+          <span class="marquee__group">
+            {items.map(() => (
+              <span class="marquee__item">
+                {s.text}
+                <i class="hero__dot" />
+              </span>
+            ))}
+          </span>
+        ))}
+      </span>
+    </span>
+  </a>
+</section>

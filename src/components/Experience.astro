@@ -1,0 +1,43 @@
+---
+/* Experiência como linha do tempo: anos grandes à esquerda, empresa e cargo à direita.
+   Formação em seguida: o curso superior em destaque e os cursos numa lista corrida. */
+import { t, type Lang } from "../data/site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang).exp;
+const [degree, ...courses] = s.edu;
+---
+
+<section class="section section--ruled">
+  <div class="wrap">
+    <h2 class="h1" style="margin-bottom: var(--space-5)" data-token="type / 2xl">{s.title}</h2>
+    <ol class="timeline">
+      {
+        s.jobs.map((j) => (
+          <li class="timeline__row">
+            <span class="timeline__years">{j.from === j.to ? j.from : `${j.from}–${j.to || s.present}`}</span>
+            <div class="timeline__body">
+              <h3 class="timeline__co">{j.co}</h3>
+              <p class="timeline__role">{j.role}</p>
+              {j.p && <p class="timeline__p">{j.p}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="edu2">
+      <h3 class="h3">{s.eduTitle}</h3>
+      <p class="edu2__degree">
+        <strong>{degree.n}</strong>
+        <span>{degree.o}</span>
+      </p>
+      <div class="edu2__courses">
+        <h4 class="edu2__label">{s.coursesTitle}</h4>
+        <ul class="edu2__list">
+          {courses.map((e) => <li><span class="edu2__course-name">{e.n}</span><span class="edu2__course-org">{e.o}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

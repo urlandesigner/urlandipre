@@ -1,0 +1,55 @@
+---
+/* Contato: título com etiqueta à mão, uma linha grande por canal e a foto
+   recortada em preto e branco, no mesmo tratamento do Sobre. */
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Scribble from "../components/Scribble.astro";
+import foto from "../assets/me/contato.webp";
+import { contact, t, type Lang } from "../data/site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const c = s.contactPage;
+const channels = [
+  { name: c.channels.email, value: contact.email, href: `mailto:${contact.email}`, ext: false, copy: contact.email, note: c.fastest },
+  { name: c.channels.whatsapp, value: contact.phone, href: contact.whatsapp, ext: true },
+  { name: c.channels.linkedin, value: "/in/urlandipre", href: contact.linkedin, ext: true },
+];
+---
+
+<Base lang={lang} page="contact" title={s.meta.contact.title} description={s.meta.contact.description}>
+  <section class="ct">
+    <div class="wrap ct__grid">
+      <div class="ct__text">
+        <Scribble text={c.label} />
+        <h1 class="display ct__title" data-token="type / 3xl">{c.title[0]} <em>{c.title[1]}</em><i class="hero__dot" aria-hidden="true" /></h1>
+        <p class="lede muted">{c.lede}</p>
+      </div>
+      <div class="ct__photo">
+        <Image src={foto} alt={c.photoAlt} widths={[480, 960]} sizes="(min-width: 60rem) 30rem, 80vw" loading="lazy" />
+      </div>
+      <ol class="ct__list">
+        {
+          channels.map((ch, i) => (
+            <li class="ct__row">
+              <a class="ct__link" href={ch.href} target={ch.ext ? "_blank" : undefined} rel={ch.ext ? "noopener" : undefined}>
+                <span class="ct__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <span class="ct__name">
+                  {ch.name}
+                  {ch.note && <small>{ch.note}</small>}
+                </span>
+                <span class="ct__value">{ch.value}</span>
+                <span class="ct__arrow" aria-hidden="true">↗</span>
+              </a>
+              {ch.copy && (
+                <button class="ct__copy" type="button" data-copy={ch.copy} data-copied={c.copied} aria-label={`${c.copy} ${ch.value}`}>
+                  {c.copy}
+                </button>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>

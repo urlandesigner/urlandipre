@@ -1,0 +1,95 @@
+---
+/* Cartões de case. Com `stack`, cada cartão fica preso no topo e o próximo
+   cobre o anterior, com abas numeradas como pastas. */
+import { Image } from "astro:assets";
+import { routes, t, type Lang } from "../data/site";
+import { cases, caseOrder, caseTone } from "../data/cases";
+import capaCompropay from "../assets/compropay/capa.webp";
+import capaXbox from "../assets/xbox/capa.webp";
+import draftScreenA from "../assets/xbox/tela-02.webp";
+import draftScreenB from "../assets/xbox/tela-03.webp";
+import draftScreenC from "../assets/xbox/tela-08.webp";
+interface Props { lang: Lang; eager?: boolean; stack?: boolean; includeDraft?: boolean }
+const { lang, eager = false, stack = false, includeDraft = false } = Astro.props;
+const s = t(lang);
+const covers = { compropay: capaCompropay, xbox: capaXbox };
+const draft = lang === "pt"
+  ? {
+      meta: ["Em construção", "Aplicativo mobile"],
+      title: "Case-exemplo: a jornada inteira no ritmo do scroll",
+      card: "Um novo template de case com uma sequência horizontal de telas.",
+    }
+  : {
+      meta: ["In progress", "Mobile app"],
+      title: "Case example: the full journey at the pace of scroll",
+      card: "A new case-study template with a horizontal sequence of screens.",
+    };
+const draftScreens = [draftScreenA, draftScreenB, draftScreenC];
+---
+
+<div class:list={["cases-shell", { "cases-shell--stack": stack }]}>
+  <ol class:list={["cases", { "cases--stack": stack }]} data-cases>
+    {
+      caseOrder.map((key, i) => {
+        const c = cases[key][lang];
+        return (
+          <li class="case-card" style={`--i:${i}`} data-case-card data-cursor>
+            {stack && <span class="case-card__tab" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>}
+            <div class="case-card__body">
+              <p class="case-card__meta">
+                <span>{c.facts[1].v}</span>
+                <span>{c.facts[2].v}</span>
+              </p>
+              <h3 class="h2 case-card__title" data-token="type / xl">
+                <a href={routes[key][lang]}>{c.title}</a>
+              </h3>
+              <p class="muted">{c.card}</p>
+              <p><a class="btn" href={routes[key][lang]} aria-label={`${s.work.read}: ${c.facts[0].v}`} tabindex="-1">{s.work.read}</a></p>
+            </div>
+            <a class="case-card__media" href={routes[key][lang]} style={`--tone:${caseTone[key]}`} tabindex="-1" aria-hidden="true">
+              <Image
+                src={covers[key]}
+                alt=""
+                widths={[640, 960, 1440]}
+                sizes="(min-width: 60rem) 52vw, 100vw"
+                loading={eager && i === 0 ? "eager" : "lazy"}
+              />
+            </a>
+          </li>
+        );
+      })
+    }
+    {
+      includeDraft && (
+        <li class="case-card" style={`--i:${caseOrder.length}`} data-case-card data-cursor>
+          {stack && <span class="case-card__tab" aria-hidden="true">03</span>}
+          <div class="case-card__body">
+            <p class="case-card__meta">
+              {draft.meta.map((item) => <span>{item}</span>)}
+            </p>
+            <h3 class="h2 case-card__title" data-token="type / xl">
+              <a href="/case-exemplo">{draft.title}</a>
+            </h3>
+            <p class="muted">{draft.card}</p>
+            <p><a class="btn" href="/case-exemplo" aria-label={`${s.work.read}: ${draft.title}`} tabindex="-1">{s.work.read}</a></p>
+          </div>
+          <a
+            class="case-card__media case-card__media--draft"
+            href="/case-exemplo"
+            style="--tone:#9f68f6"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <span class="case-card__draft-stage">
+              {
+                draftScreens.map((screen) => (
+                  <Image src={screen} alt="" widths={[240, 360, 480]} sizes="(min-width: 60rem) 16vw, 28vw" loading="lazy" />
+                ))
+              }
+            </span>
+          </a>
+        </li>
+      )
+    }
+  </ol>
+</div>

@@ -1,0 +1,48 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Experience from "../components/Experience.astro";
+import How from "../components/How.astro";
+import foto from "../assets/me/sobre.webp";
+import { t, type Lang } from "../data/site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const [l1, l2] = s.about.statement;
+const last = l2.lastIndexOf(" ");
+---
+
+<Base lang={lang} page="about" title={s.meta.about.title} description={s.meta.about.description} type="profile">
+  <section class="ab-head">
+    <div class="wrap ab-head__grid">
+      <div class="ab-head__text">
+        <p class="ab-name">{s.about.title}</p>
+        <h1 class="display ab-statement" data-token="type / 3xl">
+          {l1} <span class="ab-statement__2">{l2.slice(0, last + 1)}<em>{l2.slice(last + 1, -1)}</em>{l2.slice(-1)}</span>
+        </h1>
+      </div>
+      <dl class="ab-marks">
+        {
+          s.about.marks.map((m) => (
+            <div>
+              <dt>{m.y}</dt>
+              <dd>{m.v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="ab-photo">
+        <Image src={foto} alt={s.about.photoAlt} widths={[480, 938]} sizes="(min-width: 60rem) 34rem, 80vw" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section ab-story" style="padding-top: var(--space-6)">
+    <div class="wrap">
+      <div class="ab-story__text">{s.about.paras.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </section>
+
+  <Experience lang={lang} />
+  <How lang={lang} />
+</Base>

@@ -1,0 +1,80 @@
+---
+import { t, type Lang } from "../data/site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang).system;
+const accents = [
+  ["violeta", "#8b45f0"],
+  ["laranja", "#f27a2a"],
+  ["verde", "#1fb877"],
+  ["azul", "#4c7df0"],
+] as const;
+---
+
+<div class="panel" id="sistema" popover="manual" role="dialog" aria-labelledby="sistema-titulo" data-lenis-prevent>
+  <div class="panel__head">
+    <div>
+      <h2 id="sistema-titulo">{s.title}</h2>
+      <p class="muted">{s.intro}</p>
+    </div>
+    <button class="panel__close" type="button" popovertarget="sistema" popovertargetaction="hide" aria-label={t(lang).close}>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"></path></svg>
+    </button>
+  </div>
+
+  <fieldset class="field">
+    <legend>{s.theme} <span class="mono">data-theme</span></legend>
+    <div class="seg">
+      <label><input type="radio" name="theme" value="dark" />{s.dark}</label>
+      <label><input type="radio" name="theme" value="light" />{s.light}</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>{s.accent} <span class="mono">--accent</span></legend>
+    <div class="dots">
+      {
+        accents.map(([id, c]) => (
+          <label style={`--c:${c}`} title={s.accents[id]}>
+            <input type="radio" name="accent" value={id} aria-label={s.accents[id]} />
+            <i aria-hidden="true" />
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>{s.font} <span class="mono">--font-display</span></legend>
+    <div class="seg">
+      <label><input type="radio" name="font" value="serif" /><span style="font-family: var(--font-serif); font-size: 1.15em">{s.serif}</span></label>
+      <label><input type="radio" name="font" value="sans" /><span style="font-family: var(--font-sans); font-weight: 600">{s.sans}</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>{s.density} <span class="mono">--space</span></legend>
+    <div class="seg">
+      <label><input type="radio" name="density" value="compact" />{s.compact}</label>
+      <label><input type="radio" name="density" value="regular" />{s.regular}</label>
+      <label><input type="radio" name="density" value="loose" />{s.loose}</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>{s.radius} <span class="mono">--radius</span></legend>
+    <div class="seg">
+      <label><input type="radio" name="radius" value="0" />0</label>
+      <label><input type="radio" name="radius" value="10" />10</label>
+      <label><input type="radio" name="radius" value="22" />22</label>
+    </div>
+  </fieldset>
+
+  <label class="switch">
+    {s.inspect}
+    <input type="checkbox" name="inspect" role="switch" />
+  </label>
+  <p class="panel__hint">{s.inspectHint}</p>
+
+  <button class="panel__reset" type="button" data-reset>{s.reset}</button>
+</div>

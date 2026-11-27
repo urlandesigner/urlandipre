@@ -1,0 +1,71 @@
+---
+import { t, type Lang } from "../data/site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang).systemSection;
+const colors = ["bg", "surface", "text", "muted", "accent"];
+const spaces = [2, 3, 4, 5, 6];
+---
+
+<section class="section" id="sistema-vivo">
+  <div class="wrap">
+    <div class="sys" data-token="surface + radius × 2.4">
+      <div class="sys__head">
+        <h2 class="h1" data-token="type / 2xl">{s.title}</h2>
+        <div class="prose">
+          <p class="muted">{s.body}</p>
+          <p><button class="btn btn--primary" type="button" popovertarget="sistema" popovertargetaction="show">{s.open}</button></p>
+        </div>
+      </div>
+
+      <div class="tokens" data-tokens>
+        <div class="tokens__group">
+          <h3>{s.groups.color}</h3>
+          <div class="swatches">
+            {
+              colors.map((c) => (
+                <div class="swatch">
+                  <i style={`background: var(--${c})`} />
+                  <span class="mono">--{c}</span>
+                  <span class="mono" data-read-color={c} />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="tokens__group">
+          <h3>{s.groups.type}</h3>
+          <div class="specimen">
+            <p class="specimen__display">{s.sample}</p>
+            <p class="mono muted"><span data-read="font">Instrument Serif · 400</span></p>
+          </div>
+          <div class="specimen">
+            <p>Instrument Sans, 400 / 550, texto</p>
+            <p class="mono muted">Geist Mono, tokens</p>
+          </div>
+        </div>
+
+        <div class="tokens__group">
+          <h3>{s.groups.space}</h3>
+          <div class="spaces">
+            {
+              spaces.map((n) => (
+                <div>
+                  <span class="mono muted">--space-{n}</span>
+                  <i style={`width: var(--space-${n})`} />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="tokens__group">
+          <h3>{s.groups.radius}</h3>
+          <div class="corner"></div>
+          <p class="mono muted">--radius <span data-read="radius">10px</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

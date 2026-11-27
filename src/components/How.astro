@@ -1,0 +1,33 @@
+---
+/* Como trabalho: fluxo de cinco passos. O título fica fixo à esquerda e uma
+   linha liga os passos, preenchendo de roxo conforme a página rola. */
+import { t, type Lang } from "../data/site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang).how;
+---
+
+<section class="section section--ruled flow">
+  <div class="wrap flow__grid">
+    <div class="flow__head">
+      <h2 class="h1" data-token="type / 2xl">{s.title}</h2>
+      <p class="lede muted">{s.lede}</p>
+    </div>
+    <div class="flow__body">
+      <ol class="flow__steps" data-flow>
+        <li class="flow__line" aria-hidden="true" role="presentation"><i data-flow-fill></i></li>
+        {
+          s.steps.map((st, i) => (
+            <li class="flow__step">
+              <span class="flow__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="flow__title">{st.h}</h3>
+              <p class="flow__p">{st.p}</p>
+              <p class="flow__get"><span>{s.youGet}</span> {st.get}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="flow__ai">{s.ai}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+---
+import Logo from "./Logo.astro";
+import { features, routes, t, other, type Lang, type PageKey } from "../data/site";
+interface Props { lang: Lang; page: PageKey | "404" }
+const { lang, page } = Astro.props;
+const s = t(lang);
+const o = other(lang);
+const items: [PageKey, string][] = [
+  ["projects", s.nav.projects],
+  ["about", s.nav.about],
+  ["contact", s.nav.contact],
+];
+const inProjects = page === "compropay" || page === "xbox";
+const switchHref = page === "404" ? routes.home[o] : routes[page][o];
+---
+
+<header class="header" data-header data-over={page === "home" ? "hero" : undefined}>
+  <div class="wrap header__bar">
+    <Logo href={routes.home[lang]} label={`Urlan Dipré, ${s.nav.home}`} />
+
+    <nav class="nav" id="nav" aria-label={s.menu}>
+      {
+        items.map(([key, label]) => (
+          <a href={routes[key][lang]} aria-current={page === key || (key === "projects" && inProjects) ? "page" : undefined}>
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header__tools">
+      <a class="chip" href={switchHref} hreflang={o === "pt" ? "pt-BR" : "en"} lang={o === "pt" ? "pt-BR" : "en"} aria-label={t(o).langName}>
+        {t(o).langName}
+      </a>
+      {
+        features.systemPanel && (
+          <button class="chip" type="button" popovertarget="sistema" data-token="painel / abrir">
+            <i class="chip__dot" aria-hidden="true" />
+            <span class="chip__label">{s.system.open}</span>
+            <span class="sr-only">{s.system.title}</span>
+          </button>
+        )
+      }
+      <button class="chip menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu>
+        <span class="menu-btn__open">{s.menu}</span>
+        <span class="menu-btn__close">{s.close}</span>
+      </button>
+    </div>
+  </div>
+</header>

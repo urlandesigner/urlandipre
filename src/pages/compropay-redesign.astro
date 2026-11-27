@@ -1,0 +1,120 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import HorizontalScreenGallery from "../components/HorizontalScreenGallery.astro";
+import cover from "../assets/compropay/capa.webp";
+import home from "../assets/compropay/tela-home.webp";
+import pix from "../assets/compropay/tela-pix.webp";
+import chat from "../assets/compropay/tela-chat.webp";
+import mosaic from "../assets/compropay/mosaico.webp";
+import system from "../assets/compropay/ds.webp";
+
+const screens = [home, pix, chat];
+const captions = [
+  "Home: saldo, serviços e lançamentos no mesmo lugar.",
+  "PIX: valor e atalhos para iniciar uma transferência.",
+  "Suporte: conversa acessível pela navegação do aplicativo.",
+];
+---
+
+<Base lang="pt" page="projects" title="ComproPay — Redesign do app | Urlan Dipré" description="Uma nova narrativa para o case de redesign do aplicativo ComproPay." type="article" draft>
+  <article class="cp-story">
+    <header class="wrap cp-story__hero">
+      <p class="crumb"><a href="/projetos">Projetos</a><span aria-hidden="true">/</span><span>ComproPay · nova versão</span></p>
+      <div class="cp-story__intro">
+        <p class="cp-story__eyebrow">COMPROPAY <span> / </span> REDESIGN DE PRODUTO</p>
+        <h1>Seu dinheiro deveria ser a parte mais fácil.</h1>
+        <p class="cp-story__lede">Um redesign para tirar obstáculos do caminho: da abertura da conta às tarefas que as pessoas precisam resolver todos os dias.</p>
+      </div>
+      <dl class="cp-story__facts">
+        <div><dt>Projeto</dt><dd>Redesign do app ComproPay</dd></div>
+        <div><dt>Minha contribuição</dt><dd>Pesquisa, fluxos, interface e protótipos</dd></div>
+        <div><dt>Plataforma</dt><dd>iOS e Android</dd></div>
+        <div><dt>Ano</dt><dd>2025</dd></div>
+      </dl>
+      <figure class="cp-story__cover"><Image src={cover} alt="Composição com telas de login e da nova home do aplicativo ComproPay" widths={[720, 1080, 1440]} sizes="(min-width: 90rem) 84rem, 94vw" loading="eager" fetchpriority="high" /></figure>
+    </header>
+
+    <section class="section cp-story__section" aria-labelledby="cp-contexto">
+      <div class="wrap cp-story__split">
+        <div><p class="cp-story__eyebrow">01 / CONTEXTO</p><h2 class="h2" id="cp-contexto">Antes de usar, era preciso superar o app.</h2></div>
+        <div class="cp-story__prose">
+          <p>Para usar um aplicativo financeiro, as pessoas precisam conseguir entrar, entender o saldo, movimentar dinheiro e encontrar ajuda quando algo dá errado. No ComproPay, essas tarefas encontravam barreiras logo no começo.</p>
+          <p>O cadastro tinha 18 telas. A verificação de documentos era um ponto de desistência, e ações importantes dividiam espaço em uma home difícil de navegar. O desafio era redesenhar essa experiência para que cada próximo passo fosse mais claro.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cp-story__insight" aria-labelledby="cp-pesquisa">
+      <div class="wrap">
+        <div class="cp-story__section-head"><div><p class="cp-story__eyebrow">02 / PESQUISA</p><h2 class="h2" id="cp-pesquisa">Onde as pessoas encontravam dificuldade</h2></div><p>Para entender o problema, reuni conversas, respostas e avaliações disponíveis sobre o app.</p></div>
+        <dl class="cp-story__numbers">
+          <div><dt>Entrevistas</dt><dd>08</dd></div><div><dt>Respostas ao formulário</dt><dd>54</dd></div><div><dt>Avaliações nas lojas</dt><dd>200+</dd></div>
+        </dl>
+        <div class="cp-story__findings">
+          <div><span>01</span><h3>Entrar era demorado</h3><p>Cadastro longo e verificação lenta dificultavam o início da jornada.</p></div>
+          <div><span>02</span><h3>O essencial não estava claro</h3><p>A home era confusa e o app não oferecia PIX.</p></div>
+          <div><span>03</span><h3>Ajuda era difícil de achar</h3><p>Quando surgia uma dúvida, o suporte não estava visível.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cp-story__section" aria-labelledby="cp-direcao">
+      <div class="wrap cp-story__split">
+        <div><p class="cp-story__eyebrow">03 / DIREÇÃO</p><h2 class="h2" id="cp-direcao">Menos esforço para começar. Mais clareza para continuar.</h2></div>
+        <div class="cp-story__prose">
+          <p>A pesquisa apontou quatro frentes para o redesign: simplificar o cadastro, reorganizar a home, trazer o PIX para o aplicativo e facilitar o acesso ao suporte.</p>
+          <p>Trabalhei nos fluxos e nas interfaces, construí protótipos navegáveis no Figma e organizei uma biblioteca de componentes para apoiar a evolução do produto.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cp-story__before-after" aria-labelledby="cp-cadastro">
+      <div class="wrap cp-story__before-inner">
+        <div><p class="cp-story__eyebrow">04 / CADASTRO</p><h2 class="h2" id="cp-cadastro">Uma entrada menor, com mais orientação.</h2><p>Reuni etapas, dei visibilidade ao progresso e acrescentei mensagens de retorno aos campos, inclusive na verificação de documentos.</p></div>
+        <div class="cp-story__comparison" aria-label="O fluxo de cadastro passou de 18 para 6 telas no redesign">
+          <div><span>Antes</span><strong>18</strong><small>telas</small></div><span class="cp-story__arrow" aria-hidden="true">↗</span><div><span>Redesign</span><strong>06</strong><small>telas</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cp-story__section" aria-labelledby="cp-decisoes">
+      <div class="wrap">
+        <div class="cp-story__section-head"><div><p class="cp-story__eyebrow">05 / DECISÕES</p><h2 class="h2" id="cp-decisoes">O que mudou na experiência</h2></div><p>As decisões partiram dos pontos em que as pessoas encontravam mais dificuldade.</p></div>
+        <div class="cp-story__decisions">
+          <article><span>01 / HOME</span><h3>O essencial à vista</h3><p>Saldo, pagamentos, extrato e suporte ganharam uma organização mais clara. O PIX passou a ter acesso pela home.</p></article>
+          <article><span>02 / PIX</span><h3>Transferir pelo próprio app</h3><p>O PIX entrou na experiência com acesso também pelo fluxo de pagamento.</p></article>
+          <article><span>03 / SUPORTE</span><h3>Ajuda sem procurar</h3><p>Ajuda e chat passaram a ter lugar fixo na barra de navegação.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <HorizontalScreenGallery title="A experiência nas telas" hint="Arraste para explorar as telas" screens={screens} captions={captions} />
+
+    <section class="section cp-story__section" aria-labelledby="cp-sistema">
+      <div class="wrap cp-story__split">
+        <div><p class="cp-story__eyebrow">06 / SISTEMA</p><h2 class="h2" id="cp-sistema">Mais de 80 telas pediam consistência.</h2></div>
+        <div class="cp-story__prose"><p>Além dos fluxos principais, o trabalho reuniu mais de 80 telas. Organizei componentes, cores e estilos de texto em uma biblioteca para dar consistência às interfaces e apoiar o trabalho do time.</p></div>
+      </div>
+      <div class="wrap cp-story__images">
+        <figure><Image src={mosaic} alt="Mosaico das telas do aplicativo ComproPay" widths={[720, 1200, 1920]} sizes="(min-width: 60rem) 58vw, 94vw" loading="lazy" /></figure>
+        <figure><Image src={system} alt="Biblioteca de componentes da interface ComproPay" widths={[720, 1200]} sizes="(min-width: 60rem) 38vw, 94vw" loading="lazy" /></figure>
+      </div>
+    </section>
+
+    <section class="section cp-story__section" aria-labelledby="cp-validacao">
+      <div class="wrap cp-story__split">
+        <div><p class="cp-story__eyebrow">07 / VALIDAÇÃO</p><h2 class="h2" id="cp-validacao">Testar as tarefas antes de construir.</h2></div>
+        <div class="cp-story__prose"><p>Os protótipos foram testados no Figma antes do desenvolvimento, com foco em quatro tarefas:</p><ul class="checks"><li>Criar uma conta</li><li>Verificar a identidade</li><li>Encontrar saldo, PIX, pagamentos e extrato</li><li>Usar o suporte</li></ul></div>
+      </div>
+    </section>
+
+    <section class="section cp-story__result" aria-labelledby="cp-resultado">
+      <div class="wrap cp-story__split">
+        <div><p class="cp-story__eyebrow">08 / ENTREGA</p><h2 class="h2" id="cp-resultado">Uma base para tornar o cotidiano mais simples.</h2></div>
+        <div class="cp-story__prose"><p>O redesign reuniu um cadastro de 6 telas, uma home reorganizada, o acesso ao PIX e suporte mais visível, além da biblioteca de componentes e dos protótipos navegáveis.</p><p>A redução de 18 para 6 telas descreve a mudança no fluxo projetado. Esta versão do case ainda não apresenta métricas de lançamento ou resultados de negócio.</p></div>
+      </div>
+    </section>
+    <div class="wrap cp-story__end"><p class="case-note">Nova versão em construção, criada a partir das informações disponíveis no case original.</p><a class="next-case" href="/compropay"><span class="muted">Ver também</span><span class="h1">Case original ComproPay ↗</span></a></div>
+  </article>
+</Base>
