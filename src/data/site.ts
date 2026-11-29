@@ -177,7 +177,7 @@ const pt = {
       "Hoje sou Design Lead no Grupo Ybera. Gosto de organizar decisões de design para que o time consiga evoluir o produto junto.",
       "Moro em Vila Velha, ES. Fora do trabalho, gosto de passar tempo com a família e jogar com os amigos.",
     ],
-    photoAlt: "Urlan Dipré sentado em um banco, de óculos e bigode, sorrindo, em preto e branco",
+    photoAlt: "Urlan Dipré sentado em um banco, de óculos e bigode, sorrindo, com as mãos sobre o joelho, em preto e branco",
   },
   contactPage: {
     title: ["Vamos", "conversar"],
@@ -187,7 +187,7 @@ const pt = {
     fastest: "o mais rápido",
     copy: "Copiar",
     copied: "Copiado",
-    photoAlt: "Retrato de perfil de Urlan Dipré, de óculos e bigode, olhando para o lado, em preto e branco",
+    photoAlt: "Urlan Dipré sentado numa cadeira de diretor, de óculos e bigode, sorrindo e segurando uma caneca, em preto e branco",
   },
   caseUi: {
     kind: "Estudo de caso",
@@ -349,7 +349,7 @@ const en: typeof pt = {
       "Today I'm Design Lead at Grupo Ybera. I enjoy bringing design decisions together so the team can keep improving the product together.",
       "I live in Vila Velha, Brazil. Outside work, I enjoy spending time with family and playing games with friends.",
     ],
-    photoAlt: "Urlan Dipré seated on a stool, with glasses and a moustache, smiling, in black and white",
+    photoAlt: "Urlan Dipré seated on a stool, with glasses and a moustache, smiling, hands resting on his knee, in black and white",
   },
   contactPage: {
     title: ["Let's", "talk"],
@@ -359,7 +359,7 @@ const en: typeof pt = {
     fastest: "fastest",
     copy: "Copy",
     copied: "Copied",
-    photoAlt: "Profile portrait of Urlan Dipré, with glasses and a moustache, looking to the side, in black and white",
+    photoAlt: "Urlan Dipré seated in a director's chair, with glasses and a moustache, smiling and holding a mug, in black and white",
   },
   caseUi: {
     kind: "Case study",
