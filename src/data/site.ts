@@ -187,7 +187,7 @@ const pt = {
     fastest: "o mais rápido",
     copy: "Copiar",
     copied: "Copiado",
-    photoAlt: "Urlan Dipré sentado em uma cadeira de diretor, tomando café e sorrindo, em preto e branco com os óculos em roxo",
+    photoAlt: "Urlan Dipré sentado em uma cadeira de couro, tomando café e sorrindo, em preto e branco com os óculos em roxo",
   },
   caseUi: {
     kind: "Estudo de caso",
@@ -359,7 +359,7 @@ const en: typeof pt = {
     fastest: "fastest",
     copy: "Copy",
     copied: "Copied",
-    photoAlt: "Urlan Dipré seated in a director's chair, holding a coffee mug and smiling, in black and white with purple glasses",
+    photoAlt: "Urlan Dipré seated in a leather office chair, holding a coffee mug and smiling, in black and white with purple glasses",
   },
   caseUi: {
     kind: "Case study",
