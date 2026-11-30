@@ -177,7 +177,7 @@ const pt = {
       "Hoje sou Design Lead no Grupo Ybera. Gosto de organizar decisões de design para que o time consiga evoluir o produto junto.",
       "Moro em Vila Velha, ES. Fora do trabalho, gosto de passar tempo com a família e jogar com os amigos.",
     ],
-    photoAlt: "Urlan Dipré sentado em um banco, de óculos e bigode, sorrindo, em preto e branco",
+    photoAlt: "Urlan Dipré sentado em um banco, de bigode, sorrindo, em preto e branco com os óculos em roxo",
   },
   contactPage: {
     title: ["Vamos", "conversar"],
@@ -349,7 +349,7 @@ const en: typeof pt = {
       "Today I'm Design Lead at Grupo Ybera. I enjoy bringing design decisions together so the team can keep improving the product together.",
       "I live in Vila Velha, Brazil. Outside work, I enjoy spending time with family and playing games with friends.",
     ],
-    photoAlt: "Urlan Dipré seated on a stool, with glasses and a moustache, smiling, in black and white",
+    photoAlt: "Urlan Dipré seated on a stool, with a moustache, smiling, in black and white with purple glasses",
   },
   contactPage: {
     title: ["Let's", "talk"],
