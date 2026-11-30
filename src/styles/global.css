@@ -1053,7 +1053,7 @@ main { padding-top: var(--header-offset); }
 .ct__photo img {
   width: 100%;
   filter: contrast(1.08) brightness(0.92);
-  mask-image: linear-gradient(#000 60%, transparent 98%);
+  mask-image: linear-gradient(#000 88%, transparent 100%); /* some só nos pés da cadeira */
 }
 @media (min-width: 60rem) {
   .ct__grid {
@@ -1101,7 +1101,7 @@ main { padding-top: var(--header-offset); }
 .ab-photo img {
   width: 100%;
   filter: contrast(1.1) brightness(0.9);
-  mask-image: linear-gradient(#000 70%, transparent 98%);
+  mask-image: linear-gradient(#000 88%, transparent 100%); /* some só nas pernas do banco */
 }
 @media (max-width: 22.5rem) {
   .ab-head__grid { grid-template-areas: "text" "marks"; grid-template-columns: 1fr; }
