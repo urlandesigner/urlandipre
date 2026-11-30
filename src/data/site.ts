@@ -187,7 +187,7 @@ const pt = {
     fastest: "o mais rápido",
     copy: "Copiar",
     copied: "Copiado",
-    photoAlt: "Retrato de perfil de Urlan Dipré, de óculos e bigode, olhando para o lado, em preto e branco",
+    photoAlt: "Urlan Dipré sentado em uma cadeira de diretor, tomando café e sorrindo, em preto e branco com os óculos em roxo",
   },
   caseUi: {
     kind: "Estudo de caso",
@@ -359,7 +359,7 @@ const en: typeof pt = {
     fastest: "fastest",
     copy: "Copy",
     copied: "Copied",
-    photoAlt: "Profile portrait of Urlan Dipré, with glasses and a moustache, looking to the side, in black and white",
+    photoAlt: "Urlan Dipré seated in a director's chair, holding a coffee mug and smiling, in black and white with purple glasses",
   },
   caseUi: {
     kind: "Case study",
