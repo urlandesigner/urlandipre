@@ -17,7 +17,7 @@ export function startRailMotion() {
     rail.removeAttribute("tabindex");
     section.querySelector("[data-rail-hint]")?.setAttribute("hidden", "");
     const bar = section.querySelector<HTMLElement>("[data-rail-progress]");
-    const distance = () => Math.max(0, rail.scrollWidth - innerWidth);
+    const distance = () => Math.max(0, rail.scrollWidth - document.documentElement.clientWidth);
 
     gsap.to(rail, {
       x: () => -distance(),

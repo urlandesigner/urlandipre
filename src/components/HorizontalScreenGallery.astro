@@ -26,7 +26,7 @@ const { title, hint, screens, captions } = Astro.props;
       <figure>
         <Image
           src={img}
-          alt={captions[index] ?? ""}
+          alt={captions[index] ?? `Tela ${index + 1} do app`}
           widths={[304, 608]}
           sizes="19rem"
           loading="lazy"

@@ -1,0 +1,182 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import HorizontalScreenGallery from "../components/HorizontalScreenGallery.astro";
+import { caseTone } from "../data/cases";
+import { newCases, newOrder, type NewKey } from "../data/cases-new";
+import cpCapa from "../assets/compropay/capa.webp";
+import cpHome from "../assets/compropay/tela-home.webp";
+import cpPix from "../assets/compropay/tela-pix.webp";
+import cpChat from "../assets/compropay/tela-chat.webp";
+import cpMosaico from "../assets/compropay/mosaico.webp";
+import cpDs from "../assets/compropay/ds.webp";
+import xbCapa from "../assets/xbox/capa.webp";
+import xbHandoff from "../assets/xbox/handoff.webp";
+
+interface Props { id: NewKey }
+const { id } = Astro.props;
+const c = newCases[id];
+const nextId = newOrder[(newOrder.indexOf(id) + 1) % newOrder.length];
+const next = newCases[nextId];
+
+const xbScreens = Object.entries(import.meta.glob<{ default: ImageMetadata }>("../assets/xbox/tela-*.webp", { eager: true }))
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, m]) => m.default);
+const cover = id === "compropay" ? cpCapa : xbCapa;
+// ComproPay: as três telas atuais e, depois delas, qualquer arquivo novo "tela-01.webp", "tela-02.webp"... da pasta
+const cpExtra = Object.entries(import.meta.glob<{ default: ImageMetadata }>("../assets/compropay/tela-[0-9]*.webp", { eager: true }))
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, m]) => m.default);
+const screens = id === "compropay" ? [cpHome, cpPix, cpChat, ...cpExtra] : xbScreens;
+const wides = id === "compropay" ? [cpMosaico, cpDs] : [xbHandoff];
+---
+
+<Base lang="pt" page={id} title={c.metaTitle} description={c.metaDescription} type="article">
+  <article class="cn">
+    <header class="wrap case-head">
+      <p class="crumb">
+        <a href="/projetos">Projetos</a>
+        <span aria-hidden="true">/</span>
+        <span>{c.brand}</span>
+      </p>
+      <h1 class="h1" data-token="type / 2xl">{c.title}</h1>
+      <p class="lede">{c.summary}</p>
+      <dl class="case-facts">
+        {c.facts.map((f) => (
+          <div>
+            <dt>{f.k}</dt>
+            <dd>{f.v ?? <span class="cn-chip">A preencher</span>}</dd>
+            {f.todo && <small class="cn-hint">{f.todo}</small>}
+          </div>
+        ))}
+      </dl>
+      <div class="case-cover" style={`--tone:${caseTone[id]}`}>
+        <Image src={cover} alt={c.coverAlt} widths={[720, 1080, 1440]} sizes="(min-width: 90rem) 84rem, 94vw" loading="eager" fetchpriority="high" />
+      </div>
+    </header>
+
+    <section class="section" aria-label="Em resumo">
+      <div class="wrap cn-tldr">
+        <div><h2 class="cn-k">O problema</h2><p>{c.tldr.problem}</p></div>
+        <div><h2 class="cn-k">O que decidi</h2><p>{c.tldr.decision}</p></div>
+        <div><h2 class="cn-k">O resultado</h2><p>{c.tldr.result}</p></div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Em números">
+      <div class="wrap">
+        <dl class="cn-numbers cn-numbers--row">
+          {c.stats.map((n) => <div><dd>{n.v}</dd><dt>{n.k}</dt></div>)}
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--ruled">
+      <div class="wrap case-block">
+        <h2 class="h2" data-token="type / xl">{c.context.h}</h2>
+        <div>
+          <div class="prose">{c.context.p.map((p) => <p>{p}</p>)}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ruled">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2" data-token="type / xl">{c.research.h}</h2>
+          <p class="muted">{c.research.lede}</p>
+        </div>
+        {c.research.numbers && (
+          <div class="cn-block">
+            <h3 class="cn-k">De quem ouvimos</h3>
+            <dl class="cn-numbers">
+              {c.research.numbers.map((n) => <div><dd>{n.v}</dd><dt>{n.k}</dt></div>)}
+            </dl>
+          </div>
+        )}
+        <div class="cn-block">
+          <h3 class="cn-k">O que mais se repetiu</h3>
+        <ul class="cn-findings">
+          {c.research.findings.map((f) => (
+            <li>
+              <h3 class="h3">{f.h}</h3>
+              <p class="muted">{f.p}</p>
+            </li>
+          ))}
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ruled">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2" data-token="type / xl">{c.decisions.h}</h2>
+          <p class="muted">{c.decisions.lede}</p>
+        </div>
+        <div class="cn-decisions">
+          {c.decisions.items.map((d) => (
+            <article class="cn-decision">
+              <h3 class="h3">{d.h}</h3>
+              <dl>
+                <div><dt>Responde a</dt><dd>{d.answers}</dd></div>
+                <div><dt>O que fiz</dt><dd>{d.did}</dd></div>
+                <div><dt>Por quê</dt><dd>{d.why}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <HorizontalScreenGallery title={c.screens.h} hint={c.screens.hint} screens={screens} captions={c.screens.captions} />
+
+    <section class="section section--ruled">
+      <div class="wrap case-block">
+        <h2 class="h2" data-token="type / xl">{c.system.h}</h2>
+        <div class="prose"><p>{c.system.p}</p></div>
+      </div>
+      <div class="wrap" style="margin-top: var(--space-5)">
+        <div class:list={{ pair: wides.length > 1 }}>
+          {wides.map((img, i) => (
+            <div class="wide reveal-media">
+              <Image src={img} alt={c.system.alt[i]} widths={[720, 1200, 1920]} sizes={wides.length > 1 ? "(min-width: 60rem) 45vw, 94vw" : "94vw"} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ruled">
+      <div class="wrap case-block">
+        <h2 class="h2" data-token="type / xl">{c.result.h}</h2>
+        <div>
+          <div class="prose">{c.result.p.map((p) => <p>{p}</p>)}</div>
+          {c.result.checks && (
+            <div style="margin-top: var(--space-4)">
+              <h3 class="h3" style="margin-bottom: var(--space-3)">{c.result.checks.h}</h3>
+              <ul class="checks">{c.result.checks.items.map((it) => <li>{it}</li>)}</ul>
+            </div>
+          )}
+          {c.result.todo && <aside class="cn-todo"><strong>A preencher</strong><p>{c.result.todo}</p></aside>}
+        </div>
+      </div>
+    </section>
+
+    {c.note && <div class="wrap"><p class="case-note">{c.note}</p></div>}
+
+    <div class="wrap cn-next-wrap">
+      <a class="cn-next" href={next.path} style={`--tone:${caseTone[nextId]}`}>
+        <div class="cn-next__text">
+          <p class="cn-k">Próximo case</p>
+          <h2 class="h2" data-token="type / xl">{next.title}</h2>
+          <p class="muted">{next.card}</p>
+          <span class="btn">Ler o case</span>
+        </div>
+        <div class="cn-next__media">
+          <Image src={nextId === "compropay" ? cpCapa : xbCapa} alt="" widths={[480, 720, 1080]} sizes="(min-width: 60rem) 40vw, 94vw" loading="lazy" />
+        </div>
+      </a>
+    </div>
+  </article>
+</Base>

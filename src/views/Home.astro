@@ -61,24 +61,16 @@ const s = t(lang);
         <dl class="grow__facts">
           {
             s.intro.facts.map((f) => (
-              <div>
+              <div class:list={{ "is-lead": f.lead }}>
                 <dt>{f.k}</dt>
-                <dd>
-                  {f.v}
-                  {f.clock && (
-                    <>
-                      {" · "}
-                      <span data-clock data-locale={lang === "pt" ? "pt-BR" : "en-US"} /> {s.intro.localTime}
-                    </>
-                  )}
-                </dd>
+                <dd>{f.v}</dd>
               </div>
             ))
           }
         </dl>
         <div class="grow__actions">
-          <a class="btn btn--inverse" href={routes.about[lang]}>{s.intro.more}</a>
-          <button class="btn btn--ghost-inverse" type="button" data-copy={contact.email} data-copied={s.intro.copied}>{s.intro.copy}</button>
+          <button class="btn btn--inverse" type="button" data-copy={contact.email} data-copied={s.intro.copied}>{s.intro.copy}</button>
+          <a class="btn btn--ghost-inverse" href={routes.about[lang]}>{s.intro.more}</a>
         </div>
       </div>
     </div>
@@ -90,7 +82,7 @@ const s = t(lang);
         <Scribble text={s.work.label} />
         <h2 class="work__title">{s.work.title}<sup class="work__count">(03)</sup></h2>
       </div>
-      <CaseCards lang={lang} stack includeDraft />
+      <CaseCards lang={lang} stack soon />
     </div>
   </section>
 
@@ -98,8 +90,8 @@ const s = t(lang);
   <section class="section udlabs">
     <div class="wrap">
       <div class="udlabs__card" data-udlabs-card>
+        <canvas class="udlabs__dither" aria-hidden="true"></canvas>
         <div class="udlabs__heading">
-          <p class="udlabs__label">UD Labs</p>
           <h2 class="h2">{s.udlabs.title}</h2>
         </div>
         <div class="udlabs__content">
@@ -111,3 +103,10 @@ const s = t(lang);
   </section>
   <Marquee lang={lang} />
 </Base>
+
+<script>
+  import { startDither } from "../scripts/dither";
+  const card = document.querySelector<HTMLElement>("[data-udlabs-card]");
+  const canvas = card?.querySelector<HTMLCanvasElement>(".udlabs__dither");
+  if (card && canvas) startDither(card, canvas);
+</script>

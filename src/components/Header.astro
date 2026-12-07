@@ -29,8 +29,9 @@ const switchHref = page === "404" ? routes.home[o] : routes[page][o];
     </nav>
 
     <div class="header__tools">
-      <a class="chip" href={switchHref} hreflang={o === "pt" ? "pt-BR" : "en"} lang={o === "pt" ? "pt-BR" : "en"} aria-label={t(o).langName}>
-        {t(o).langName}
+      <a class="lang-switch" href={switchHref} hreflang={o === "pt" ? "pt-BR" : "en"} lang={o === "pt" ? "pt-BR" : "en"} aria-label={t(o).langName}>
+        <span class="lang-switch__opt" aria-hidden="true" data-on={lang === "pt"}>PT</span>
+        <span class="lang-switch__opt" aria-hidden="true" data-on={lang === "en"}>EN</span>
       </a>
       {
         features.systemPanel && (

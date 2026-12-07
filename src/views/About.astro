@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Experience from "../components/Experience.astro";
 import How from "../components/How.astro";
-import foto from "../assets/me/sobre.webp";
+import foto from "../assets/me/sobre-retrato.webp";
 import { t, type Lang } from "../data/site";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,26 +13,39 @@ const last = l2.lastIndexOf(" ");
 ---
 
 <Base lang={lang} page="about" title={s.meta.about.title} description={s.meta.about.description} type="profile">
-  <section class="ab-head">
-    <div class="wrap ab-head__grid">
-      <div class="ab-head__text">
-        <p class="ab-name">{s.about.title}</p>
-        <h1 class="display ab-statement" data-token="type / 3xl">
-          {l1} <span class="ab-statement__2">{l2.slice(0, last + 1)}<em>{l2.slice(last + 1, -1)}</em>{l2.slice(-1)}</span>
-        </h1>
+  <section class="cover" aria-labelledby="sobre-titulo">
+    <div class="wrap cover__wrap">
+      <div class="cover__frame">
+        <div class="cover__art">
+          <div class="cover__mast" aria-hidden="true"><span class="cover__word">{s.about.word}</span></div>
+          <Image
+            class="cover__photo"
+            src={foto}
+            alt={s.about.photoAlt}
+            widths={[640, 938]}
+            sizes="(min-width: 60rem) 40vw, 80vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="cover__lead">
+          <p class="sr-only">{s.about.title}</p>
+          <h1 id="sobre-titulo" class="cover__title">
+            <span class="cover__a">{l1}</span>
+            <span class="cover__b">{l2.slice(0, last + 1)}<em>{l2.slice(last + 1, -1)}</em>{l2.slice(-1)}</span>
+          </h1>
+        </div>
       </div>
-      <dl class="ab-marks">
-        {
-          s.about.marks.map((m) => (
-            <div>
-              <dt>{m.y}</dt>
-              <dd>{m.v}</dd>
-            </div>
-          ))
-        }
-      </dl>
-      <div class="ab-photo">
-        <Image src={foto} alt={s.about.photoAlt} widths={[480, 938]} sizes="(min-width: 60rem) 34rem, 80vw" loading="lazy" />
+      <div class="cover__info">
+        <p class="sr-only" id="especialidades">{s.about.skillsLabel}</p>
+        <div class="cover__marquee">
+          <ul class="cover__skills" aria-labelledby="especialidades">
+            {s.about.skills.map((k) => <li>{k}</li>)}
+          </ul>
+          <ul class="cover__skills" aria-hidden="true">
+            {s.about.skills.map((k) => <li>{k}</li>)}
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -46,3 +59,27 @@ const last = l2.lastIndexOf(" ");
   <Experience lang={lang} />
   <How lang={lang} />
 </Base>
+
+<script>
+  // paralaxe da capa: a palavra e a foto seguem o mouse em sentidos e distâncias diferentes
+  const art = document.querySelector<HTMLElement>(".cover__art");
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (art && fine && !calm) {
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0, visible = true;
+    const tick = () => {
+      x += (tx - x) * 0.07;
+      y += (ty - y) * 0.07;
+      art.style.setProperty("--px", x.toFixed(4));
+      art.style.setProperty("--py", y.toFixed(4));
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(tick) : 0;
+    };
+    addEventListener("pointermove", (e) => {
+      if (!visible) return;
+      tx = (e.clientX / innerWidth) * 2 - 1;
+      ty = (e.clientY / innerHeight) * 2 - 1;
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(art);
+  }
+</script>

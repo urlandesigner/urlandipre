@@ -88,9 +88,9 @@ const pt = {
     label: "quer saber mais?",
     statement: "Desenho produtos digitais e ajudo times a cuidar deles depois do lançamento.",
     facts: [
+      { k: "Aberto a", v: "Projetos freelance", lead: true },
+      { k: "Agora", v: "Design Lead, Grupo Ybera" },
       { k: "Antes", v: "Zup, no superapp do Itaú" },
-      { k: "Base", v: "Vila Velha, ES", clock: true },
-      { k: "Aberto a", v: "Projetos freelance" },
     ],
     more: "Mais sobre mim",
     copy: "Copiar e-mail",
@@ -113,7 +113,7 @@ const pt = {
   marquee: { text: "Vamos conversar", chip: "Sobre" },
   udlabs: {
     title: "Precisa de um site?",
-    body: "Além do trabalho com produtos digitais, criei o UD Labs para desenvolver sites para negócios.",
+    body: "Além de produtos digitais, também desenvolvo sites para negócios.",
     link: "Conhecer o UD Labs",
   },
   how: {
@@ -167,10 +167,16 @@ const pt = {
   about: {
     title: "Urlan Maciel Dipré",
     statement: ["Desde 2008 desenhando produto.", "Hoje, liderando design."],
-    marks: [
-      { y: "2008", v: "Fusion Design, meu estúdio com amigos" },
-      { y: "2021–2025", v: "Zup, no superapp do Itaú" },
-      { y: "Hoje", v: "Design Lead, Grupo Ybera" },
+    word: "design",
+    skillsLabel: "Especialidades",
+    skills: [
+      "Design de produto",
+      "Design system",
+      "Pesquisa e discovery",
+      "Prototipagem",
+      "Métricas de produto",
+      "IA aplicada ao design",
+      "Liderança de design",
     ],
     paras: [
       "De 2021 a 2025, pela Zup, desenhei jornadas no superapp do Itaú, usado por milhões de pessoas todo dia.",
@@ -260,9 +266,9 @@ const en: typeof pt = {
     label: "want to know more?",
     statement: "I design digital products and help teams look after them beyond launch.",
     facts: [
+      { k: "Open to", v: "Freelance projects", lead: true },
+      { k: "Now", v: "Design Lead, Grupo Ybera" },
       { k: "Before", v: "Zup, on Itaú's super app" },
-      { k: "Based in", v: "Vila Velha, Brazil", clock: true },
-      { k: "Open to", v: "Freelance projects" },
     ],
     more: "More about me",
     copy: "Copy email",
@@ -285,7 +291,7 @@ const en: typeof pt = {
   marquee: { text: "Let's talk", chip: "About" },
   udlabs: {
     title: "Need a website?",
-    body: "Alongside my work on digital products, I created UD Labs to build websites for businesses.",
+    body: "Besides digital products, I also build websites for businesses.",
     link: "Discover UD Labs",
   },
   how: {
@@ -339,10 +345,16 @@ const en: typeof pt = {
   about: {
     title: "Urlan Maciel Dipré",
     statement: ["Designing products since 2008.", "Leading design today."],
-    marks: [
-      { y: "2008", v: "Fusion Design, my studio with friends" },
-      { y: "2021–2025", v: "Zup, on Itaú's super app" },
-      { y: "Now", v: "Design Lead, Grupo Ybera" },
+    word: "design",
+    skillsLabel: "Specialties",
+    skills: [
+      "Product design",
+      "Design systems",
+      "Research and discovery",
+      "Prototyping",
+      "Product metrics",
+      "AI applied to design",
+      "Design leadership",
     ],
     paras: [
       "From 2021 to 2025, at Zup, I designed journeys in Itaú's super app, used by millions of people every day.",

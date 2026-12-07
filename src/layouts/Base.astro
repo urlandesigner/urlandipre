@@ -79,8 +79,8 @@ const ld = draft
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0b0a0d" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {page === "home" && <link rel="preload" href={titleFont} as="font" type="font/woff2" crossorigin />}
-    {page === "home" && <link rel="preload" href={titleItalic} as="font" type="font/woff2" crossorigin />}
+    {(page === "home" || page === "about") && <link rel="preload" href={titleFont} as="font" type="font/woff2" crossorigin />}
+    {(page === "home" || page === "about") && <link rel="preload" href={titleItalic} as="font" type="font/woff2" crossorigin />}
     <script is:inline>
       (function () {
         document.documentElement.classList.add("js");

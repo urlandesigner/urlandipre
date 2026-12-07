@@ -164,7 +164,6 @@ function initHeader() {
   const footer = document.querySelector<HTMLElement>("[data-footer]");
   let headerHeight = 0;
   let heroEnd = -1;
-  let footerStart = Infinity;
   let current = "";
   const measure = () => {
     headerHeight = header.offsetHeight;
@@ -172,15 +171,16 @@ function initHeader() {
       const r = hero.getBoundingClientRect();
       heroEnd = r.top + scrollY + r.height;
     }
-    if (footer && !("compact" in footer.dataset)) footerStart = footer.getBoundingClientRect().top + scrollY;
     requestScrollFrame();
   };
   const update = () => {
     header.toggleAttribute("data-scrolled", scrollY > 48);
-    const probe = scrollY + headerHeight / 2;
+    // posição do footer lida a cada rolagem: o trilho fixo das telas e imagens
+    // tardias mudam a altura da página depois da primeira medida
+    const footerTop = footer && !("compact" in footer.dataset) ? footer.getBoundingClientRect().top : Infinity;
     const next = hero && scrollY + headerHeight < heroEnd
       ? "hero"
-      : probe > footerStart
+      : headerHeight / 2 > footerTop
           ? "footer"
           : "";
     if (next === current) return;
@@ -379,15 +379,14 @@ async function initScroll() {
 function initScrollUi() {
   const footer = document.querySelector<HTMLElement>("[data-footer]");
   const toTop = document.querySelector<HTMLElement>("[data-to-top]");
-  let footerStart = Infinity;
   let footerFlipped = false;
   let topVisible = false;
   const measure = () => {
-    if (footer && !("compact" in footer.dataset)) footerStart = footer.getBoundingClientRect().top + scrollY;
     requestScrollFrame();
   };
   const update = () => {
-    const nextFlip = scrollY + innerHeight * 0.6 > footerStart;
+    const footerTop = footer && !("compact" in footer.dataset) ? footer.getBoundingClientRect().top : Infinity;
+    const nextFlip = innerHeight * 0.6 > footerTop;
     if (footer && nextFlip !== footerFlipped) {
       footerFlipped = nextFlip;
       footer.dataset.flip = String(nextFlip);
