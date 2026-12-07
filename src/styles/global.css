@@ -1206,7 +1206,7 @@ main { padding-top: var(--header-offset); }
 .crumb { color: var(--muted); font-size: var(--type-sm); display: flex; gap: var(--space-2); flex-wrap: wrap; }
 .crumb a { color: var(--text); }
 
-.case-facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); margin-top: var(--space-4); }
+.case-facts { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--space-4); }
 .case-facts > div { padding: var(--space-3) var(--space-3) var(--space-3) 0; border-bottom: 1px solid var(--line); display: grid; gap: var(--space-1); align-content: start; }
 .case-facts dt { color: var(--muted); font-size: var(--type-sm); }
 .case-facts dd { font-size: var(--type-sm); font-weight: 550; }
@@ -1543,7 +1543,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* CaseNew: título em duas linhas e seis fatos em 3 colunas (3 × 2), sem linha incompleta */
 .cn .case-head .h1 { font-size: clamp(2.25rem, 4.4vw, 4rem); max-width: 17em; text-wrap: balance; }
-@media (min-width: 60rem) { .cn .case-facts { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 60rem) { .cn .case-facts { grid-template-columns: repeat(3, 1fr); } .cn .case-facts > div:nth-last-child(-n+3) { border-bottom: 0; } }
 
 /* CaseNew: o texto de apoio fica logo abaixo do título, na linha natural de leitura */
 @media (min-width: 60rem) {
