@@ -1,6 +1,9 @@
-// Versão nova dos dois cases reais, no formato de case sênior (problema, decisão, porquê, resultado).
-// Só entra aqui o que já estava no case original. O que só o Urlan sabe e ainda falta vira `todo`:
-// aparece na página como caixa "A preencher", para ficar claro onde falta informação.
+// Os dois cases reais, no formato de case sênior (problema, decisão, porquê, resultado),
+// em português e inglês. A tradução segue o texto em português, com os mesmos números.
+// O que só o Urlan sabe e ainda falta vira `todo`: aparece como caixa "A preencher".
+// Case novo: adicione a chave em NewKey, em newOrder, em caseTone, em routes (site.ts) e os dois textos abaixo.
+import type { Lang } from "./site";
+
 export type NewKey = "compropay" | "xbox";
 
 export interface NewCase {
@@ -30,14 +33,38 @@ export interface NewCase {
 }
 
 export const newOrder: NewKey[] = ["compropay", "xbox"];
-export const newRoutes: Record<NewKey, string> = { compropay: "/compropay", xbox: "/xbox-all-access" };
+export const caseTone: Record<NewKey, string> = { compropay: "#5A0E97", xbox: "#EC7000" };
 
-export const newCases: Record<NewKey, NewCase> = {
+/** Rótulos fixos da página de case */
+export const caseUi: Record<Lang, {
+  projects: string; summary: string; numbers: string; todo: string;
+  problem: string; decided: string; outcome: string;
+  heard: string; repeated: string;
+  answers: string; did: string; why: string;
+  next: string; read: string;
+}> = {
+  pt: {
+    projects: "Projetos", summary: "Em resumo", numbers: "Em números", todo: "A preencher",
+    problem: "O problema", decided: "O que decidi", outcome: "O resultado",
+    heard: "De quem ouvimos", repeated: "O que mais se repetiu",
+    answers: "Responde a", did: "O que fiz", why: "Por quê",
+    next: "Próximo case", read: "Ler o case",
+  },
+  en: {
+    projects: "Projects", summary: "Summary", numbers: "By the numbers", todo: "To be filled in",
+    problem: "The problem", decided: "What I decided", outcome: "The outcome",
+    heard: "Who we heard from", repeated: "What came up most",
+    answers: "Answers to", did: "What I did", why: "Why",
+    next: "Next case study", read: "Read the case study",
+  },
+};
+
+const pt: Record<NewKey, NewCase> = {
   compropay: {
     path: "/compropay",
     brand: "ComproPay",
-    metaTitle: "ComproPay: cadastro em menos de 1 minuto e o PIX na primeira tela — Urlan Dipré",
-    metaDescription: "Case ComproPay: do cadastro de 18 telas às decisões de home, PIX e suporte, com o raciocínio por trás de cada uma.",
+    metaTitle: "Case ComproPay: cadastro de 18 para 6 telas | Urlan Dipré",
+    metaDescription: "Redesign do app ComproPay a partir de entrevistas e avaliações de loja: cadastro de 18 para 6 telas, PIX na primeira tela e suporte à vista.",
     card: "Do cadastro de 18 telas ao PIX na home: o que mudou e por quê.",
     title: "ComproPay: cadastro em menos de 1 minuto e o PIX na primeira tela",
     summary: "Redesenhei o app da ComproPay a partir de entrevistas, respostas e avaliações de loja. O cadastro passou de 18 para 6 telas, e a home, o PIX e o suporte ganharam lugar à vista.",
@@ -142,8 +169,8 @@ export const newCases: Record<NewKey, NewCase> = {
   xbox: {
     path: "/xbox-all-access",
     brand: "Xbox All Access",
-    metaTitle: "Xbox All Access: vender um console dentro do app do banco — Urlan Dipré",
-    metaDescription: "Case Xbox All Access no superapp Itaú: como a confiança, e não a empolgação, guiou o fluxo de compra.",
+    metaTitle: "Case Xbox All Access: console no app do Itaú | Urlan Dipré",
+    metaDescription: "Como vender um console de valor alto dentro do superapp do Itaú: a confiança, e não a empolgação, guiou o fluxo de compra do Xbox All Access.",
     card: "Um console de valor alto no app do banco: a decisão central foi priorizar a segurança.",
     title: "Xbox All Access: vender um console de valor alto dentro do app do banco",
     summary: "Com a Microsoft, o Itaú levou ao Brasil o Xbox All Access: um Series S com 21 meses de Game Pass Ultimate, parcelados no app. Desenhei a experiência dentro do superapp, da jornada aos protótipos finais.",
@@ -248,3 +275,222 @@ export const newCases: Record<NewKey, NewCase> = {
     note: "Versão adaptada para portfólio. Não é produto oficial nem comunicação interna do Itaú. As marcas pertencem aos seus donos.",
   },
 };
+
+const en: Record<NewKey, NewCase> = {
+  compropay: {
+    path: "/en/compropay",
+    brand: "ComproPay",
+    metaTitle: "ComproPay case study: 18 to 6 sign-up screens | Urlan Dipré",
+    metaDescription: "Redesign of the ComproPay app based on interviews and store reviews: sign-up cut from 18 to 6 screens, PIX on the first screen and support always in view.",
+    card: "From an 18-screen sign-up to PIX on the home screen: what changed and why.",
+    title: "ComproPay: sign-up in under a minute and PIX on the first screen",
+    summary: "I redesigned the ComproPay app from interviews, survey answers and store reviews. Sign-up went from 18 screens to 6, and the home screen, PIX and support got a place in plain view.",
+    coverAlt: "Two ComproPay app screens on a purple background: login and home with balance",
+    facts: [
+      { k: "Client", v: "ComproPay" },
+      { k: "Year", v: "2025" },
+      { k: "Platform", v: "iOS and Android app" },
+      { k: "Scope", v: "80+ screens and a component library" },
+      { k: "My role", v: "Product Designer" },
+      { k: "Status", v: "Shipped to production" },
+    ],
+    stats: [
+      { v: "−67%", k: "screens in sign-up (from 18 to 6)" },
+      { v: "−70%", k: "time to create an account: 3 min in the old app, about 54 s in the prototype" },
+      { v: "80+", k: "screens designed and documented" },
+      { v: "62", k: "people heard (8 interviews and 54 survey answers), plus 200+ store reviews read" },
+    ],
+    tldr: {
+      problem: "Sign-up took 18 screens, and document verification was where most people gave up. Inside the app, the home screen hid the essentials and there was no PIX.",
+      decision: "Cut sign-up to 6 screens and organize the home screen around real use: PIX, payments, statement and support always in view.",
+      result: "Sign-up from 18 to 6 screens and 70% less time to create an account in the prototype test (from 3 minutes to about 54 seconds). PIX on the home screen and support fixed in the navigation.",
+    },
+    context: {
+      h: "Context and constraints",
+      p: [
+        "To use a financial app, people need to get in, understand their balance, move money and find help when something goes wrong. In ComproPay, each of those tasks had an obstacle.",
+        "The visual identity uses the Avenir typeface and the purple #7C12C8, in three variations.",
+      ],
+    },
+    research: {
+      h: "What the research showed",
+      lede: "I ran the research with the team, from three sources. These are the three problems that came up most.",
+      numbers: [
+        { k: "Interviews", v: "8" },
+        { k: "Survey answers", v: "54" },
+        { k: "Store reviews", v: "200+" },
+      ],
+      findings: [
+        { h: "Getting in took too long", p: "Long sign-up and slow verification." },
+        { h: "The essentials weren't clear", p: "A confusing home screen and no PIX in the app." },
+        { h: "Help was hard to find", p: "People who got stuck couldn't find support." },
+      ],
+    },
+    decisions: {
+      h: "Four decisions",
+      lede: "Each one starts from a problem the research showed, not from an interface preference.",
+      items: [
+        {
+          h: "Sign-up in 6 screens, not 18",
+          answers: "Getting in took too long",
+          did: "I grouped steps, showed progress and added feedback messages to the fields, including document verification.",
+          why: "Whoever gives up during sign-up never gets to use the app. Visible progress answers “how much is left”, and field feedback answers “what did I get wrong”.",
+        },
+        {
+          h: "A home screen organized by use",
+          answers: "The essentials weren't clear",
+          did: "PIX, payments, statement and support moved to the top.",
+          why: "What people use every day has to be one tap away. The rest can wait further down.",
+        },
+        {
+          h: "Native PIX, on the first screen",
+          answers: "The essentials weren't clear",
+          did: "PIX became reachable from the home screen and from the payment flow.",
+          why: "Two paths to the same action cover people who start from the home screen and people who are already paying.",
+        },
+        {
+          h: "Support in plain view",
+          answers: "Help was hard to find",
+          did: "Help and chat got a fixed spot in the navigation bar.",
+          why: "People who get stuck need to find help without searching. A fixed place keeps doubt from turning into abandonment.",
+        },
+      ],
+    },
+    screens: {
+      h: "App screens",
+      hint: "Drag or scroll to see the screens",
+      captions: [
+        "Home: balance, shortcuts and recent activity",
+        "PIX on one screen: amount, shortcuts and confirmation",
+        "Support: chat opened from the navigation bar",
+      ],
+    },
+    system: {
+      h: "The system behind it",
+      p: "More than 80 screens called for consistency. I organized a library of components, colors and text styles, plus navigable prototypes, so the team could evolve the product without redoing decisions.",
+      alt: [
+        "Mosaic of dozens of ComproPay app screens laid out diagonally on a purple background",
+        "Design system component sheet: navigation, buttons, toggles and icons",
+      ],
+    },
+    result: {
+      h: "Outcome and validation",
+      p: [
+        "The team and I tested the Figma prototypes with 6 people before development. In that test, creating an account took about 54 seconds, against 3 minutes on average in the old app: a 70% drop. Half of the participants (3 of 6) finished the tasks without help.",
+        "The reduction from 18 to 6 screens describes the designed flow.",
+      ],
+      checks: { h: "Four tasks, tested with 6 people", items: ["Create an account", "Verify identity", "Find balance, PIX, payments and statement", "Use support"] },
+    },
+  },
+
+  xbox: {
+    path: "/en/xbox-all-access",
+    brand: "Xbox All Access",
+    metaTitle: "Xbox All Access case study: Itaú super app | Urlan Dipré",
+    metaDescription: "How to sell a high-value console inside Itaú's super app: trust, not excitement, shaped the Xbox All Access purchase flow.",
+    card: "A high-value console inside a banking app: the central decision was to put security first.",
+    title: "Xbox All Access: selling a high-value console inside a banking app",
+    summary: "With Microsoft, Itaú brought Xbox All Access to Brazil: a Series S with 21 months of Game Pass Ultimate, paid in installments in the app. I designed the experience inside the super app, from the journey to the final prototypes.",
+    coverAlt: "Xbox All Access screens in the Itaú app on an orange background, with headset and controller",
+    facts: [
+      { k: "Brands", v: "Itaú and Microsoft" },
+      { k: "Year", v: "2024–2025" },
+      { k: "Platform", v: "Itaú super app" },
+      { k: "Project", v: "Games pra Sempre, the bank's gaming vertical" },
+      { k: "My role", v: "Product Designer at Zup, for Itaú: from the journey to the final prototypes" },
+      { k: "Status", v: "Shipped to production" },
+    ],
+    stats: [
+      { v: "4", k: "purchase steps, without leaving the app" },
+      { v: "10", k: "screens, from the offer to order tracking" },
+      { v: "21", k: "months of Game Pass Ultimate, paid in installments in the app" },
+      { v: "5", k: "criteria evaluated with gamers and Itaú customers" },
+    ],
+    tldr: {
+      problem: "People wanted convenience and clarity, but were wary of making a high-value purchase through their banking app.",
+      decision: "Put the feeling of security first: say what is being bought, keep everything in four steps inside the app, and leave Xbox in the content and Itaú in the structure.",
+      result: "A complete purchase flow, from the offer to order tracking, in four steps and without leaving the app. No sales metrics yet.",
+    },
+    context: {
+      h: "Two brands, one flow",
+      p: [
+        "The challenge was to combine the Xbox identity with the language and security customers expect from Itaú.",
+        "The product: a Series S console plus 21 months of Game Pass Ultimate, paid in installments in the app, inside the Games pra Sempre project.",
+      ],
+    },
+    research: {
+      h: "What the research changed",
+      lede: "Itaú's research and the Figma tests I ran with the team pointed to the same thing: here, trust matters more than excitement.",
+      findings: [
+        { h: "Convenience and clarity", p: "People wanted to buy effortlessly and understand what they were buying." },
+        { h: "Wary of a big purchase in a banking app", p: "There was hesitation about making a high-value purchase through the bank's app." },
+        { h: "Too much gamer reduced security", p: "In tests, too many gamer elements reduced the feeling of security." },
+      ],
+    },
+    decisions: {
+      h: "Four decisions",
+      lede: "The first is the thesis. The other three support it.",
+      items: [
+        {
+          h: "Say what is being bought",
+          answers: "Convenience and clarity",
+          did: "Console, subscription, installment and total together on the first screen, in plain language.",
+          why: "Whoever is wary needs to see the full price right away, without discovering anything at checkout.",
+        },
+        {
+          h: "Four steps, without leaving the app",
+          answers: "Wary of a big purchase in a banking app",
+          did: "Offer, product, checkout and confirmation, with no redirects.",
+          why: "Staying inside the app keeps people in an environment they already trust.",
+        },
+        {
+          h: "Xbox in the content, Itaú in the structure",
+          answers: "Too much gamer reduced security",
+          did: "Xbox imagery and color; navigation, buttons and typography from Itaú's design system.",
+          why: "The product brings the emotion, and the structure guarantees trust. I gave up part of the gamer identity to protect security.",
+        },
+        {
+          h: "Show what is happening",
+          answers: "Wary of a big purchase in a banking app",
+          did: "Loading, confirmation and tracking states help people follow every step.",
+          why: "People who can see what is happening don't need to call to ask.",
+        },
+      ],
+    },
+    screens: {
+      h: "The flow, screen by screen",
+      hint: "Drag or scroll to go through the flow",
+      captions: [
+        "Offer: console, subscription and installment",
+        "Program introduction",
+        "Product: price, total and purchase",
+        "Checkout: summary, delivery and card",
+        "Address search",
+        "Delivery address",
+        "Card password",
+        "Order confirmed",
+        "My orders",
+        "Order with tracking",
+      ],
+    },
+    system: {
+      h: "Handoff",
+      p: "Named flows, documented tokens and styles, visual QA with the developers and review through comments in the file itself.",
+      alt: ["Figma file with the screen flow and a review comment for the development team"],
+    },
+    result: {
+      h: "Outcome and validation",
+      p: [
+        "The team and I tested the prototype in Figma with 6 people, gamers and Itaú customers, before development.",
+        "The most important finding was qualitative: too many gamer elements reduced the feeling of security. That's why the Xbox identity stayed in the images and product content, and the structure stayed in Itaú's design system.",
+      ],
+      checks: {
+        h: "Five points evaluated with 6 people",
+        items: ["Whether the offer was understood", "Feeling of security", "Clarity of the copy", "Following the steps without hesitation", "Time and effort to finish"],
+      },
+    },
+    note: "Portfolio adaptation. Not an official product or internal Itaú communication. The brands belong to their owners.",
+  },
+};
+
+export const newCases: Record<Lang, Record<NewKey, NewCase>> = { pt, en };

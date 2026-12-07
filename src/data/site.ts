@@ -74,17 +74,17 @@ const pt = {
         "Design Lead no Grupo Ybera. Quatro anos desenhando o superapp do Itaú pela Zup. Produto digital, design system e liderança de design desde 2008.",
     },
     projects: {
-      title: "Projetos — Urlan Dipré",
-      description: "Cases de produto de Urlan Dipré: redesign do app ComproPay e Xbox All Access no superapp Itaú.",
+      title: "Projetos: cases de produto digital | Urlan Dipré",
+      description: "Cases de produto de Urlan Dipré: o redesign do app ComproPay, que cortou o cadastro de 18 para 6 telas, e o Xbox All Access no superapp do Itaú.",
     },
     about: {
-      title: "Sobre — Urlan Dipré",
+      title: "Sobre Urlan Dipré: Design Lead e Product Designer",
       description:
         "Trajetória de Urlan Dipré: Design Lead no Grupo Ybera, ex-Zup no superapp do Itaú, em produto digital desde 2008. Vila Velha, ES.",
     },
     contact: {
-      title: "Contato — Urlan Dipré",
-      description: "Fale com Urlan Dipré sobre um projeto de produto digital ou design system. E-mail, WhatsApp e LinkedIn.",
+      title: "Contato: projetos de produto digital | Urlan Dipré",
+      description: "Fale com Urlan Dipré sobre um projeto de produto digital ou design system. Resposta por e-mail, WhatsApp ou LinkedIn.",
     },
   },
   hero: {
@@ -258,17 +258,17 @@ const en: typeof pt = {
         "Design Lead at Grupo Ybera. Four years designing Itaú's super app at Zup. Digital product, design systems and design leadership since 2008.",
     },
     projects: {
-      title: "Projects — Urlan Dipré",
-      description: "Product case studies by Urlan Dipré: the ComproPay app redesign and Xbox All Access inside Itaú's super app.",
+      title: "Projects: digital product case studies | Urlan Dipré",
+      description: "Product case studies by Urlan Dipré: the ComproPay app redesign, which cut sign-up from 18 to 6 screens, and Xbox All Access inside Itaú's super app.",
     },
     about: {
-      title: "About — Urlan Dipré",
+      title: "About Urlan Dipré: Design Lead and Product Designer",
       description:
         "Urlan Dipré's path: Design Lead at Grupo Ybera, formerly at Zup on Itaú's super app, in digital product since 2008. Based in Vila Velha, Brazil.",
     },
     contact: {
-      title: "Contact — Urlan Dipré",
-      description: "Talk to Urlan Dipré about a digital product or design system project. Email, WhatsApp and LinkedIn.",
+      title: "Contact: digital product projects | Urlan Dipré",
+      description: "Talk to Urlan Dipré about a digital product or design system project. Reach out by email, WhatsApp or LinkedIn.",
     },
   },
   hero: {

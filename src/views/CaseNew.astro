@@ -2,8 +2,8 @@
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import HorizontalScreenGallery from "../components/HorizontalScreenGallery.astro";
-import { caseTone } from "../data/cases";
-import { newCases, newOrder, type NewKey } from "../data/cases-new";
+import { routes, type Lang } from "../data/site";
+import { newCases, newOrder, caseTone, caseUi, type NewKey } from "../data/cases-new";
 import cpCapa from "../assets/compropay/capa.webp";
 import cpHome from "../assets/compropay/tela-home.webp";
 import cpPix from "../assets/compropay/tela-pix.webp";
@@ -13,11 +13,12 @@ import cpDs from "../assets/compropay/ds.webp";
 import xbCapa from "../assets/xbox/capa.webp";
 import xbHandoff from "../assets/xbox/handoff.webp";
 
-interface Props { id: NewKey }
-const { id } = Astro.props;
-const c = newCases[id];
+interface Props { id: NewKey; lang?: Lang }
+const { id, lang = "pt" } = Astro.props;
+const c = newCases[lang][id];
+const ui = caseUi[lang];
 const nextId = newOrder[(newOrder.indexOf(id) + 1) % newOrder.length];
-const next = newCases[nextId];
+const next = newCases[lang][nextId];
 
 const xbScreens = Object.entries(import.meta.glob<{ default: ImageMetadata }>("../assets/xbox/tela-*.webp", { eager: true }))
   .sort(([a], [b]) => a.localeCompare(b))
@@ -31,11 +32,11 @@ const screens = id === "compropay" ? [cpHome, cpPix, cpChat, ...cpExtra] : xbScr
 const wides = id === "compropay" ? [cpMosaico, cpDs] : [xbHandoff];
 ---
 
-<Base lang="pt" page={id} title={c.metaTitle} description={c.metaDescription} type="article">
+<Base lang={lang} page={id} title={c.metaTitle} description={c.metaDescription} type="article" ogImage={`/og/${id}.png`} ogAlt={c.coverAlt}>
   <article class="cn">
     <header class="wrap case-head">
       <p class="crumb">
-        <a href="/projetos">Projetos</a>
+        <a href={routes.projects[lang]}>{ui.projects}</a>
         <span aria-hidden="true">/</span>
         <span>{c.brand}</span>
       </p>
@@ -45,7 +46,7 @@ const wides = id === "compropay" ? [cpMosaico, cpDs] : [xbHandoff];
         {c.facts.map((f) => (
           <div>
             <dt>{f.k}</dt>
-            <dd>{f.v ?? <span class="cn-chip">A preencher</span>}</dd>
+            <dd>{f.v ?? <span class="cn-chip">{ui.todo}</span>}</dd>
             {f.todo && <small class="cn-hint">{f.todo}</small>}
           </div>
         ))}
@@ -55,15 +56,15 @@ const wides = id === "compropay" ? [cpMosaico, cpDs] : [xbHandoff];
       </div>
     </header>
 
-    <section class="section" aria-label="Em resumo">
+    <section class="section" aria-label={ui.summary}>
       <div class="wrap cn-tldr">
-        <div><h2 class="cn-k">O problema</h2><p>{c.tldr.problem}</p></div>
-        <div><h2 class="cn-k">O que decidi</h2><p>{c.tldr.decision}</p></div>
-        <div><h2 class="cn-k">O resultado</h2><p>{c.tldr.result}</p></div>
+        <div><p class="cn-k">{ui.problem}</p><p>{c.tldr.problem}</p></div>
+        <div><p class="cn-k">{ui.decided}</p><p>{c.tldr.decision}</p></div>
+        <div><p class="cn-k">{ui.outcome}</p><p>{c.tldr.result}</p></div>
       </div>
     </section>
 
-    <section class="section" aria-label="Em números">
+    <section class="section" aria-label={ui.numbers}>
       <div class="wrap">
         <dl class="cn-numbers cn-numbers--row">
           {c.stats.map((n) => <div><dd>{n.v}</dd><dt>{n.k}</dt></div>)}
@@ -88,14 +89,14 @@ const wides = id === "compropay" ? [cpMosaico, cpDs] : [xbHandoff];
         </div>
         {c.research.numbers && (
           <div class="cn-block">
-            <h3 class="cn-k">De quem ouvimos</h3>
+            <h3 class="cn-k">{ui.heard}</h3>
             <dl class="cn-numbers">
               {c.research.numbers.map((n) => <div><dd>{n.v}</dd><dt>{n.k}</dt></div>)}
             </dl>
           </div>
         )}
         <div class="cn-block">
-          <h3 class="cn-k">O que mais se repetiu</h3>
+          <h3 class="cn-k">{ui.repeated}</h3>
         <ul class="cn-findings">
           {c.research.findings.map((f) => (
             <li>
@@ -119,9 +120,9 @@ const wides = id === "compropay" ? [cpMosaico, cpDs] : [xbHandoff];
             <article class="cn-decision">
               <h3 class="h3">{d.h}</h3>
               <dl>
-                <div><dt>Responde a</dt><dd>{d.answers}</dd></div>
-                <div><dt>O que fiz</dt><dd>{d.did}</dd></div>
-                <div><dt>Por quê</dt><dd>{d.why}</dd></div>
+                <div><dt>{ui.answers}</dt><dd>{d.answers}</dd></div>
+                <div><dt>{ui.did}</dt><dd>{d.did}</dd></div>
+                <div><dt>{ui.why}</dt><dd>{d.why}</dd></div>
               </dl>
             </article>
           ))}
@@ -158,7 +159,7 @@ const wides = id === "compropay" ? [cpMosaico, cpDs] : [xbHandoff];
               <ul class="checks">{c.result.checks.items.map((it) => <li>{it}</li>)}</ul>
             </div>
           )}
-          {c.result.todo && <aside class="cn-todo"><strong>A preencher</strong><p>{c.result.todo}</p></aside>}
+          {c.result.todo && <aside class="cn-todo"><strong>{ui.todo}</strong><p>{c.result.todo}</p></aside>}
         </div>
       </div>
     </section>
@@ -168,10 +169,10 @@ const wides = id === "compropay" ? [cpMosaico, cpDs] : [xbHandoff];
     <div class="wrap cn-next-wrap">
       <a class="cn-next" href={next.path} style={`--tone:${caseTone[nextId]}`}>
         <div class="cn-next__text">
-          <p class="cn-k">Próximo case</p>
+          <p class="cn-k">{ui.next}</p>
           <h2 class="h2" data-token="type / xl">{next.title}</h2>
           <p class="muted">{next.card}</p>
-          <span class="btn">Ler o case</span>
+          <span class="btn">{ui.read}</span>
         </div>
         <div class="cn-next__media">
           <Image src={nextId === "compropay" ? cpCapa : xbCapa} alt="" widths={[480, 720, 1080]} sizes="(min-width: 60rem) 40vw, 94vw" loading="lazy" />

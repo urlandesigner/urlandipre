@@ -3,8 +3,7 @@
    cobre o anterior, com abas numeradas como pastas. */
 import { Image } from "astro:assets";
 import { routes, t, type Lang } from "../data/site";
-import { cases, caseOrder, caseTone } from "../data/cases";
-import { newCases } from "../data/cases-new";
+import { newCases, newOrder, caseTone } from "../data/cases-new";
 import capaCompropay from "../assets/compropay/capa.webp";
 import capaXbox from "../assets/xbox/capa.webp";
 interface Props { lang: Lang; eager?: boolean; stack?: boolean; soon?: boolean }
@@ -19,9 +18,9 @@ const covers = { compropay: capaCompropay, xbox: capaXbox };
 <div class:list={["cases-shell", { "cases-shell--stack": stack }]}>
   <ol class:list={["cases", { "cases--stack": stack }]} data-cases>
     {
-      caseOrder.map((key, i) => {
-        const c = cases[key][lang];
-        const view = lang === "pt" ? newCases[key] : c; // em português valem os textos novos
+      newOrder.map((key, i) => {
+        const c = newCases[lang][key];
+        const view = c;
         return (
           <li class="case-card" style={`--i:${i}`} data-case-card data-cursor>
             {stack && <span class="case-card__tab" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>}
@@ -51,8 +50,8 @@ const covers = { compropay: capaCompropay, xbox: capaXbox };
     }
     {
       soon && (
-        <li class="case-card case-card--soon" style={`--i:${caseOrder.length}`} data-case-card>
-          {stack && <span class="case-card__tab" aria-hidden="true">{String(caseOrder.length + 1).padStart(2, "0")}</span>}
+        <li class="case-card case-card--soon" style={`--i:${newOrder.length}`} data-case-card>
+          {stack && <span class="case-card__tab" aria-hidden="true">{String(newOrder.length + 1).padStart(2, "0")}</span>}
           <div class="case-card__body">
             <p class="case-card__meta"><span>{soonText.meta}</span></p>
             <h3 class="h2 case-card__title" data-token="type / xl">{soonText.title}</h3>
@@ -60,7 +59,7 @@ const covers = { compropay: capaCompropay, xbox: capaXbox };
             <p><a class="btn" href={routes.contact[lang]}>{soonText.cta}</a></p>
           </div>
           <div class="case-card__media case-card__media--soon" aria-hidden="true">
-            <span>{String(caseOrder.length + 1).padStart(2, "0")}</span>
+            <span>{String(newOrder.length + 1).padStart(2, "0")}</span>
           </div>
         </li>
       )

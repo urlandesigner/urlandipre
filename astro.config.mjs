@@ -11,6 +11,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: "pt", locales: { pt: "pt-BR", en: "en" } },
+      serialize: (item) => ({ ...item, url: item.url.replace(/\/en$/, "/en/") }),
       filter: (page) => !page.includes("404") && !page.includes("/compropay-redesign"),
     }),
   ],

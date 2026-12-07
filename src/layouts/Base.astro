@@ -16,37 +16,74 @@ interface Props {
   type?: "website" | "profile" | "article";
   showWork?: boolean;
   draft?: boolean;
+  ogImage?: string;
+  ogAlt?: string;
 }
-const { lang, page, title, description, type = "website", showWork = false, draft = false } = Astro.props;
+const { lang, page, title, description, type = "website", showWork = false, draft = false, ogImage, ogAlt } = Astro.props;
 const s = t(lang);
 const is404 = page === "404";
 const abs = (p: string) => new URL(p, SITE).href;
 const canonical = is404 || draft ? undefined : abs(routes[page][lang]);
 const alt = is404 || draft ? undefined : abs(routes[page][other(lang)]);
 const htmlLang = lang === "pt" ? "pt-BR" : "en";
-const og = abs("/og.png");
+const og = abs(ogImage ?? "/og.png");
+const ogDescription = ogAlt ?? (lang === "pt" ? "Urlan Dipré, Design Lead e Product Designer" : "Urlan Dipré, Design Lead and Product Designer");
 
+const personId = `${SITE}/#urlan`;
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": personId,
   name: "Urlan Dipré",
   alternateName: "Urlan Maciel Dipré",
   jobTitle: "Design Lead",
   worksFor: { "@type": "Organization", name: "Grupo Ybera" },
   url: SITE,
-  image: og,
+  image: abs("/og.png"),
   email: `mailto:${contact.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Vila Velha", addressRegion: "ES", addressCountry: "BR" },
   knowsLanguage: ["pt-BR", "en"],
   sameAs: [contact.linkedin, contact.behance, contact.dribbble, contact.instagram],
 };
-const ld = draft
-  ? null
+const isCase = page === "compropay" || page === "xbox";
+const trail: [string, string][] = [[s.nav.home, routes.home[lang]]];
+if (isCase) trail.push([s.nav.projects, routes.projects[lang]]);
+if (page !== "home" && !is404) trail.push([isCase ? title.split(/\s[—|]\s|:/)[0].replace(/^Case /, "").replace(/ case study$/i, "").trim() : s.nav[page], routes[page][lang]]);
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: trail.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(path) })),
+};
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE}/#site`,
+  url: SITE,
+  name: "Urlan Dipré",
+  inLanguage: ["pt-BR", "en"],
+  publisher: { "@id": personId },
+};
+const article = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title.replace(/\s*[|—]\s*Urlan Dipré$/, ""),
+  description,
+  inLanguage: htmlLang,
+  image: og,
+  url: canonical,
+  mainEntityOfPage: canonical,
+  author: { "@id": personId },
+  publisher: { "@id": personId },
+};
+const ld: object[] = draft || is404
+  ? []
   : page === "about"
-    ? { "@context": "https://schema.org", "@type": "ProfilePage", inLanguage: htmlLang, mainEntity: person }
+    ? [{ "@context": "https://schema.org", "@type": "ProfilePage", inLanguage: htmlLang, mainEntity: person }, breadcrumb]
     : page === "home"
-      ? person
-      : null;
+      ? [person, website]
+      : isCase
+        ? [article, breadcrumb, { ...person, "@context": undefined }]
+        : [breadcrumb];
 ---
 
 <!doctype html>
@@ -75,9 +112,14 @@ const ld = draft
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogDescription} />
     <meta property="og:locale" content={lang === "pt" ? "pt_BR" : "en_US"} />
     {alt && <meta property="og:locale:alternate" content={lang === "pt" ? "en_US" : "pt_BR"} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <meta name="author" content="Urlan Dipré" />
     <meta name="theme-color" content="#0b0a0d" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {(page === "home" || page === "about") && <link rel="preload" href={titleFont} as="font" type="font/woff2" crossorigin />}
@@ -104,7 +146,7 @@ const ld = draft
         </script>
       )
     }
-    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+    {ld.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
   </head>
   <body>
     <div class="progress" aria-hidden="true"></div>
