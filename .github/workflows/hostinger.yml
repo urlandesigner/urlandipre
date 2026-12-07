@@ -1,8 +1,9 @@
 name: Publicar na Hostinger
 
-# A cada push na v2 (e quando alguém rodar à mão): constrói o site e envia o
-# conteúdo de dist/ por FTP. Usuário, senha e servidor ficam nos segredos do
-# repositório (Settings > Secrets and variables > Actions), nunca no código.
+# A cada push na v2 (e quando alguém rodar à mão): constrói o site e grava o
+# resultado (dist/) na branch "hostinger". A Hostinger puxa essa branch pela
+# integração Git do hPanel e copia os arquivos para public_html. Não precisa
+# de senha nem segredo: usa o token do próprio GitHub Actions.
 
 on:
   push:
@@ -13,11 +14,12 @@ concurrency:
   group: hostinger
   cancel-in-progress: false
 
+permissions:
+  contents: write
+
 jobs:
-  deploy:
+  build-e-publica:
     runs-on: ubuntu-latest
-    env:
-      FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
     steps:
       - uses: actions/checkout@v4
 
@@ -33,17 +35,12 @@ jobs:
       - name: Confere que o build trouxe o .htaccess
         run: test -f dist/.htaccess
 
-      - name: Enviar para a Hostinger
-        if: ${{ env.FTP_SERVER != '' }}
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
-          username: ${{ secrets.HOSTINGER_FTP_USER }}
-          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./dist/
-          server-dir: ${{ secrets.HOSTINGER_FTP_DIR || './' }}
-
-      - name: Aviso se os segredos não estiverem cadastrados
-        if: ${{ env.FTP_SERVER == '' }}
-        run: echo "::warning::Segredos da Hostinger não cadastrados. O build passou, mas nada foi enviado."
+      - name: Grava dist/ na branch hostinger
+        run: |
+          cd dist
+          git init -q -b hostinger
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Build de ${GITHUB_SHA::7} (v2)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" hostinger
