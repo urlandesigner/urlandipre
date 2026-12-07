@@ -8,6 +8,14 @@ import cpCapa from "../assets/compropay/capa.webp";
 import cpHome from "../assets/compropay/tela-home.webp";
 import cpPix from "../assets/compropay/tela-pix.webp";
 import cpChat from "../assets/compropay/tela-chat.webp";
+import cpLogin from "../assets/compropay/tela-login.webp";
+import cpDados from "../assets/compropay/tela-dados.webp";
+import cpEndereco from "../assets/compropay/tela-endereco.webp";
+import cpSeguranca from "../assets/compropay/tela-seguranca.webp";
+import cpSenha from "../assets/compropay/tela-senha.webp";
+import cpBoasVindas from "../assets/compropay/tela-boasvindas.webp";
+import cpPixDestino from "../assets/compropay/tela-pix-destino.webp";
+import cpAjuda from "../assets/compropay/tela-ajuda.webp";
 import cpMosaico from "../assets/compropay/mosaico.webp";
 import cpDs from "../assets/compropay/ds.webp";
 import xbCapa from "../assets/xbox/capa.webp";
@@ -24,11 +32,9 @@ const xbScreens = Object.entries(import.meta.glob<{ default: ImageMetadata }>(".
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, m]) => m.default);
 const cover = id === "compropay" ? cpCapa : xbCapa;
-// ComproPay: as três telas atuais e, depois delas, qualquer arquivo novo "tela-01.webp", "tela-02.webp"... da pasta
-const cpExtra = Object.entries(import.meta.glob<{ default: ImageMetadata }>("../assets/compropay/tela-[0-9]*.webp", { eager: true }))
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([, m]) => m.default);
-const screens = id === "compropay" ? [cpHome, cpPix, cpChat, ...cpExtra] : xbScreens;
+// ComproPay: home, cadastro, PIX e suporte, nesta ordem (as legendas seguem a mesma ordem em cases-new.ts)
+const cpScreens = [cpHome, cpLogin, cpDados, cpEndereco, cpSeguranca, cpSenha, cpBoasVindas, cpPixDestino, cpPix, cpAjuda, cpChat];
+const screens = id === "compropay" ? cpScreens : xbScreens;
 const wides = id === "compropay" ? [cpMosaico, cpDs] : [xbHandoff];
 ---
 

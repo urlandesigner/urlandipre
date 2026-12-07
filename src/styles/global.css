@@ -262,7 +262,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .header {
   position: fixed; inset: 0 0 auto 0; z-index: 50;
-  isolation: isolate;
   background-color: var(--bg);
   color: var(--text);
   transition: color 0.35s var(--ease);
@@ -897,6 +896,14 @@ main { padding-top: var(--header-offset); }
   .marquee__track { animation-duration: 22s; }
 }
 
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #0b0a0d; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: #0b0a0d; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #0b0a0d; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: #0b0a0d; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #0b0a0d; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #0b0a0d; }
+@property --on-accent { syntax: "<color>"; inherits: true; initial-value: #0b0a0d; }
+
 /* ==========================================================================
    Rodapé: inverte as cores do tema ao entrar
    ========================================================================== */
@@ -907,9 +914,11 @@ main { padding-top: var(--header-offset); }
   padding-block: var(--space-7) var(--space-5);
   padding-bottom: max(var(--space-5), var(--safe-bottom));
   background: var(--bg); color: var(--text);
-  transition: background-color 0.3s cubic-bezier(.44, 0, .56, 1), color 0.3s cubic-bezier(.44, 0, .56, 1);
+  /* as cores do tema são animadas como variáveis: fundo e textos clareiam juntos, sem piscar */
+  transition: --bg 0.7s var(--ease-flip), --surface 0.7s var(--ease-flip), --line 0.7s var(--ease-flip), --text 0.7s var(--ease-flip),
+    --muted 0.7s var(--ease-flip), --accent 0.7s var(--ease-flip), --on-accent 0.7s var(--ease-flip);
+  --ease-flip: cubic-bezier(.44, 0, .56, 1);
 }
-.footer[data-flip="true"] { transition-duration: 0.06s; }
 :root[data-theme="dark"] :is(.footer[data-flip="true"], .header[data-over="footer"]) {
   --bg: #f4f2f8; --surface: #ffffff; --line: #d8d2e3; --text: #17121f; --muted: #5d546e; --on-accent: #ffffff; --accent: #6a1fd0;
 }
@@ -1249,6 +1258,8 @@ main { padding-top: var(--header-offset); }
 
 .wide { border-radius: calc(var(--radius) * 2); overflow: clip; border: 1px solid var(--line); background: #fff; }
 .wide img { width: 100%; }
+/* lado a lado: mesma proporção nas duas, mesmo que os arquivos tenham alturas diferentes */
+.pair .wide img { aspect-ratio: 1920 / 1468; object-fit: cover; }
 .pair { display: grid; gap: var(--space-3); }
 @media (min-width: 60rem) { .pair { grid-template-columns: 1fr 1fr; } }
 
@@ -1344,8 +1355,7 @@ main { padding-top: var(--header-offset); }
     animation: none;
   }
   ::view-transition-image-pair(root) {
-    isolation: isolate;
-  }
+    }
   ::view-transition-old(root),
   ::view-transition-new(root) {
     mix-blend-mode: normal;
@@ -1582,7 +1592,7 @@ html.lenis, html.lenis body { height: auto; }
   background: transparent; border: 1px dashed var(--line);
 }
 .case-card__media--soon span {
-  font-family: var(--font-display); font-size: clamp(5rem, 14vw, 12rem); line-height: 1; color: var(--line);
+  font-family: var(--font-display); font-size: clamp(2.5rem, 7vw, 6rem); line-height: 1; color: var(--muted);
 }
 
 /* aviso de cookies: discreto, no canto, sem cobrir o conteúdo principal */
