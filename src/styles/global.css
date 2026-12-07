@@ -1584,3 +1584,16 @@ html.lenis, html.lenis body { height: auto; }
 .case-card__media--soon span {
   font-family: var(--font-display); font-size: clamp(5rem, 14vw, 12rem); line-height: 1; color: var(--line);
 }
+
+/* aviso de cookies: discreto, no canto, sem cobrir o conteúdo principal */
+.consent {
+  position: fixed; z-index: 60; left: var(--space-4); right: var(--space-4); bottom: calc(var(--space-4) + var(--safe-bottom));
+  display: grid; gap: var(--space-3); padding: var(--space-4);
+  background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.6);
+  font-size: var(--type-sm); max-width: 26rem;
+}
+.consent[hidden] { display: none; }
+.consent p { margin: 0; color: var(--muted); }
+.consent__actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+@media (max-width: 47.99rem) { .consent { right: var(--space-4); max-width: none; bottom: calc(5rem + var(--safe-bottom)); } }
+.consent [data-consent-choice="granted"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }

@@ -3,7 +3,8 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import SystemPanel from "../components/SystemPanel.astro";
-import { SITE, routes, contact, t, other, type Lang, type PageKey, features } from "../data/site";
+import ConsentBanner from "../components/ConsentBanner.astro";
+import { SITE, GA_ID, routes, contact, t, other, type Lang, type PageKey, features } from "../data/site";
 import titleFont from "../assets/fonts/instrument-serif.woff2?url";
 import titleItalic from "../assets/fonts/instrument-serif-italic.woff2?url";
 
@@ -49,7 +50,7 @@ const ld = draft
 ---
 
 <!doctype html>
-<html lang={htmlLang} data-theme="dark" data-accent="violeta" data-density="regular" data-font="serif">
+<html lang={htmlLang} data-ga={is404 || draft ? undefined : GA_ID} data-theme="dark" data-accent="violeta" data-density="regular" data-font="serif">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -119,8 +120,13 @@ const ld = draft
     {features.systemPanel && <SystemPanel lang={lang} />}
     <div class="inspect-tag" aria-hidden="true"></div>
     <div class="cursor-badge" aria-hidden="true"><span>›</span> <b data-cursor-text>{s.work.cursor}</b></div>
+    {!is404 && !draft && <ConsentBanner lang={lang} />}
     <script>
       import "../scripts/app.ts";
+    </script>
+    <script>
+      import { startAnalytics } from "../scripts/analytics.ts";
+      startAnalytics(document.documentElement.dataset.ga ?? "");
     </script>
   </body>
 </html>

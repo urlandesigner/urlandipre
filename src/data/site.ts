@@ -3,6 +3,9 @@ export type PageKey = "home" | "projects" | "about" | "contact" | "compropay" | 
 
 export const SITE = "https://urlandipre.com.br";
 
+/** ID de métricas do Google Analytics 4 (público: aparece no código de qualquer site). */
+export const GA_ID = "G-6PV0QZN1XE";
+
 export const routes: Record<PageKey, Record<Lang, string>> = {
   home: { pt: "/", en: "/en/" },
   projects: { pt: "/projetos", en: "/en/projects" },
@@ -37,6 +40,12 @@ const pt = {
   menu: "Menu",
   close: "Fechar",
   top: "Voltar ao topo",
+  consent: {
+    label: "Aviso de cookies",
+    text: "Uso o Google Analytics para entender quais páginas são lidas. Só mede depois do seu aceite.",
+    accept: "Aceitar",
+    decline: "Recusar",
+  },
   system: {
     open: "Sistema",
     title: "Sistema de design deste site",
@@ -215,6 +224,12 @@ const en: typeof pt = {
   menu: "Menu",
   close: "Close",
   top: "Back to top",
+  consent: {
+    label: "Cookie notice",
+    text: "I use Google Analytics to see which pages get read. It only measures after you accept.",
+    accept: "Accept",
+    decline: "Decline",
+  },
   system: {
     open: "System",
     title: "This site's design system",

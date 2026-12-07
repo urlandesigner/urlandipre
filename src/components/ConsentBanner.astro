@@ -1,0 +1,14 @@
+---
+import { t, type Lang } from "../data/site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang).consent;
+---
+
+<div class="consent" data-consent role="region" aria-label={c.label} hidden>
+  <p>{c.text}</p>
+  <div class="consent__actions">
+    <button class="btn" type="button" data-consent-choice="denied">{c.decline}</button>
+    <button class="btn btn--inverse" type="button" data-consent-choice="granted">{c.accept}</button>
+  </div>
+</div>
