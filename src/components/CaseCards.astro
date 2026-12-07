@@ -1,0 +1,68 @@
+---
+/* Cartões de case. Com `stack`, cada cartão fica preso no topo e o próximo
+   cobre o anterior, com abas numeradas como pastas. */
+import { Image } from "astro:assets";
+import { routes, t, type Lang } from "../data/site";
+import { newCases, newOrder, caseTone } from "../data/cases-new";
+import capaCompropay from "../assets/compropay/capa.webp";
+import capaXbox from "../assets/xbox/capa.webp";
+interface Props { lang: Lang; eager?: boolean; stack?: boolean; soon?: boolean }
+const { lang, eager = false, stack = false, soon = false } = Astro.props;
+const s = t(lang);
+const soonText = lang === "pt"
+  ? { meta: "Em breve", title: "O próximo case está em construção", card: "Estou fechando mais um projeto para entrar aqui. Se quiser conversar sobre o seu enquanto isso, é só chamar.", cta: "Falar comigo" }
+  : { meta: "Coming soon", title: "The next case study is in the works", card: "I'm wrapping up another project to add here. If you'd like to talk about yours in the meantime, just reach out.", cta: "Get in touch" };
+const covers = { compropay: capaCompropay, xbox: capaXbox };
+---
+
+<div class:list={["cases-shell", { "cases-shell--stack": stack }]}>
+  <ol class:list={["cases", { "cases--stack": stack }]} data-cases>
+    {
+      newOrder.map((key, i) => {
+        const c = newCases[lang][key];
+        const view = c;
+        return (
+          <li class="case-card" style={`--i:${i}`} data-case-card data-cursor>
+            {stack && <span class="case-card__tab" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>}
+            <div class="case-card__body">
+              <p class="case-card__meta">
+                <span>{c.facts[1].v}</span>
+                <span>{c.facts[2].v}</span>
+              </p>
+              <h3 class="h2 case-card__title" data-token="type / xl">
+                <a href={routes[key][lang]}>{view.title}</a>
+              </h3>
+              <p class="muted">{view.card}</p>
+              <p><a class="btn" href={routes[key][lang]} aria-label={`${s.work.read}: ${c.facts[0].v}`} tabindex="-1">{s.work.read}</a></p>
+            </div>
+            <a class="case-card__media" href={routes[key][lang]} style={`--tone:${caseTone[key]}`} tabindex="-1" aria-hidden="true">
+              <Image
+                src={covers[key]}
+                alt=""
+                widths={[640, 960, 1440]}
+                sizes="(min-width: 60rem) 52vw, 100vw"
+                loading={eager && i === 0 ? "eager" : "lazy"}
+              />
+            </a>
+          </li>
+        );
+      })
+    }
+    {
+      soon && (
+        <li class="case-card case-card--soon" style={`--i:${newOrder.length}`} data-case-card>
+          {stack && <span class="case-card__tab" aria-hidden="true">{String(newOrder.length + 1).padStart(2, "0")}</span>}
+          <div class="case-card__body">
+            <p class="case-card__meta"><span>{soonText.meta}</span></p>
+            <h3 class="h2 case-card__title" data-token="type / xl">{soonText.title}</h3>
+            <p class="muted">{soonText.card}</p>
+            <p><a class="btn" href={routes.contact[lang]}>{soonText.cta}</a></p>
+          </div>
+          <div class="case-card__media case-card__media--soon" aria-hidden="true">
+            <span>{String(newOrder.length + 1).padStart(2, "0")}</span>
+          </div>
+        </li>
+      )
+    }
+  </ol>
+</div>

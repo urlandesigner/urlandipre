@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import { routes, t } from "../data/site";
+const pt = t("pt").notFound;
+const en = t("en").notFound;
+---
+
+<Base lang="pt" page="404" title="404 — Urlan Dipré" description={pt.p}>
+  <div class="wrap page-head" style="min-height: 60vh; align-content: center">
+    <h1 class="display">404</h1>
+    <p class="lede">{pt.title} {pt.p}</p>
+    <p><a class="btn btn--primary" href={routes.home.pt}>{pt.a}</a></p>
+    <p class="lede muted" lang="en">{en.title} {en.p}</p>
+    <p lang="en"><a class="btn" href={routes.home.en}>{en.a}</a></p>
+  </div>
+</Base>

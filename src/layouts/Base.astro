@@ -1,0 +1,174 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SystemPanel from "../components/SystemPanel.astro";
+import ConsentBanner from "../components/ConsentBanner.astro";
+import { SITE, GA_ID, routes, contact, t, other, type Lang, type PageKey, features } from "../data/site";
+import titleFont from "../assets/fonts/instrument-serif.woff2?url";
+import titleItalic from "../assets/fonts/instrument-serif-italic.woff2?url";
+
+interface Props {
+  lang: Lang;
+  page: PageKey | "404";
+  title: string;
+  description: string;
+  type?: "website" | "profile" | "article";
+  showWork?: boolean;
+  draft?: boolean;
+  ogImage?: string;
+  ogAlt?: string;
+}
+const { lang, page, title, description, type = "website", showWork = false, draft = false, ogImage, ogAlt } = Astro.props;
+const s = t(lang);
+const is404 = page === "404";
+const abs = (p: string) => new URL(p, SITE).href;
+const canonical = is404 || draft ? undefined : abs(routes[page][lang]);
+const alt = is404 || draft ? undefined : abs(routes[page][other(lang)]);
+const htmlLang = lang === "pt" ? "pt-BR" : "en";
+const og = abs(ogImage ?? "/og.png");
+const ogDescription = ogAlt ?? (lang === "pt" ? "Urlan Dipré, Design Lead e Product Designer" : "Urlan Dipré, Design Lead and Product Designer");
+
+const personId = `${SITE}/#urlan`;
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": personId,
+  name: "Urlan Dipré",
+  alternateName: "Urlan Maciel Dipré",
+  jobTitle: "Design Lead",
+  worksFor: { "@type": "Organization", name: "Grupo Ybera" },
+  url: SITE,
+  image: abs("/og.png"),
+  email: `mailto:${contact.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Vila Velha", addressRegion: "ES", addressCountry: "BR" },
+  knowsLanguage: ["pt-BR", "en"],
+  sameAs: [contact.linkedin, contact.behance, contact.dribbble, contact.instagram],
+};
+const isCase = page === "compropay" || page === "xbox";
+const trail: [string, string][] = [[s.nav.home, routes.home[lang]]];
+if (isCase) trail.push([s.nav.projects, routes.projects[lang]]);
+if (page !== "home" && !is404) trail.push([isCase ? title.split(/\s[—|]\s|:/)[0].replace(/^Case /, "").replace(/ case study$/i, "").trim() : s.nav[page], routes[page][lang]]);
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: trail.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(path) })),
+};
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE}/#site`,
+  url: SITE,
+  name: "Urlan Dipré",
+  inLanguage: ["pt-BR", "en"],
+  publisher: { "@id": personId },
+};
+const article = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title.replace(/\s*[|—]\s*Urlan Dipré$/, ""),
+  description,
+  inLanguage: htmlLang,
+  image: og,
+  url: canonical,
+  mainEntityOfPage: canonical,
+  author: { "@id": personId },
+  publisher: { "@id": personId },
+};
+const ld: object[] = draft || is404
+  ? []
+  : page === "about"
+    ? [{ "@context": "https://schema.org", "@type": "ProfilePage", inLanguage: htmlLang, mainEntity: person }, breadcrumb]
+    : page === "home"
+      ? [person, website]
+      : isCase
+        ? [article, breadcrumb, { ...person, "@context": undefined }]
+        : [breadcrumb];
+---
+
+<!doctype html>
+<html lang={htmlLang} data-ga={is404 || draft ? undefined : GA_ID} data-theme="dark" data-accent="violeta" data-density="regular" data-font="serif">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {(is404 || draft) && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {
+      !is404 && !draft && (
+        <>
+          <link rel="alternate" hreflang="pt-BR" href={abs(routes[page].pt)} />
+          <link rel="alternate" hreflang="en" href={abs(routes[page].en)} />
+          <link rel="alternate" hreflang="x-default" href={abs(routes[page].pt)} />
+        </>
+      )
+    }
+    <meta property="og:site_name" content="Urlan Dipré" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogDescription} />
+    <meta property="og:locale" content={lang === "pt" ? "pt_BR" : "en_US"} />
+    {alt && <meta property="og:locale:alternate" content={lang === "pt" ? "en_US" : "pt_BR"} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <meta name="author" content="Urlan Dipré" />
+    <meta name="theme-color" content="#0b0a0d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {(page === "home" || page === "about") && <link rel="preload" href={titleFont} as="font" type="font/woff2" crossorigin />}
+    {(page === "home" || page === "about") && <link rel="preload" href={titleItalic} as="font" type="font/woff2" crossorigin />}
+    <script is:inline>
+      (function () {
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+    {
+      features.systemPanel && (
+        <script is:inline>
+          (function () {
+            var d = document.documentElement;
+            try {
+              var s = JSON.parse(localStorage.getItem("ud-system") || "{}");
+              if (s.theme) d.dataset.theme = s.theme;
+              if (s.accent) d.dataset.accent = s.accent;
+              if (s.density) d.dataset.density = s.density;
+              if (s.font) d.dataset.font = s.font;
+              if (s.radius != null) d.style.setProperty("--radius", s.radius + "px");
+            } catch (e) {}
+          })();
+        </script>
+      )
+    }
+    {ld.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+  </head>
+  <body>
+    <div class="progress" aria-hidden="true"></div>
+    <a class="skip" href="#conteudo">{s.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer lang={lang} showWork={showWork} showCta={page !== "contact"} />
+    <a class="to-top" href="#conteudo" data-to-top aria-label={s.top}>
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"></path></svg>
+    </a>
+    {features.systemPanel && <SystemPanel lang={lang} />}
+    <div class="inspect-tag" aria-hidden="true"></div>
+    <div class="cursor-badge" aria-hidden="true"><span>›</span> <b data-cursor-text>{s.work.cursor}</b></div>
+    {!is404 && !draft && <ConsentBanner lang={lang} />}
+    <script>
+      import "../scripts/app.ts";
+    </script>
+    <script>
+      import { startAnalytics } from "../scripts/analytics.ts";
+      startAnalytics(document.documentElement.dataset.ga ?? "");
+    </script>
+  </body>
+</html>

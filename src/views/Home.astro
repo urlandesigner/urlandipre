@@ -1,0 +1,112 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import foto from "../assets/me/hero.webp";
+import CaseCards from "../components/CaseCards.astro";
+import SystemSection from "../components/SystemSection.astro";
+import Marquee from "../components/Marquee.astro";
+import Scribble from "../components/Scribble.astro";
+import { contact, features, routes, t, type Lang } from "../data/site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+---
+
+<Base lang={lang} page="home" title={s.meta.home.title} description={s.meta.home.description} type="profile" showWork>
+  <section class="hero" data-hero>
+    <div class="hero__stars" data-hero-stars aria-hidden="true"></div>
+    <div class="hero__photo" data-hero-photo>
+      <Image src={foto} alt={s.hero.photoAlt} widths={[480, 752]} sizes="(min-width: 60rem) 65svh, 47svh" loading="eager" fetchpriority="high" />
+      <span class="hero__cursor" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M1 1l5.5 14 2-6 6-2z" fill="currentColor"></path></svg>
+        <span>{s.hero.tag}</span>
+      </span>
+    </div>
+    <div class="hero__stage">
+      <div class="hero__block" data-hero-block>
+        <h1 class="hero__title" data-token="display / hero" data-spec-target>
+          {
+            s.hero.title.map((line, i) => {
+              const isLast = i === s.hero.title.length - 1;
+              const splitAt = line.lastIndexOf(" ") + 1;
+              const word = line.slice(splitAt);
+              return (
+                <span class="line">
+                  <span style={`--i:${i}`}>
+                    {isLast ? (
+                      <>
+                        {line.slice(0, splitAt)}<em class="hero__typed"><span data-typewriter={word}>{word}</span><span class="hero__punct" aria-hidden="true"><i class="hero__type-caret" /><i class="hero__dot" /></span></em>
+                      </>
+                    ) : line}
+                  </span>
+                </span>
+              );
+            })
+          }
+          <span class="spec mono" aria-hidden="true" data-spec></span>
+        </h1>
+        <p class="hero__meta" data-rise style="--i:0">
+          {s.hero.meta.map(([a, b]) => <span>{a}<strong>{b}</strong></span>)}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- bloco na cor de destaque que cresce até ocupar a tela -->
+  <section class="grow" data-grow>
+    <div class="wrap grow__wrap">
+      <Scribble text={s.intro.label} class="grow__label" />
+      <div class="grow__card" data-grow-card data-token="accent + radius × 2.4">
+        <h2 class="grow__statement">{s.intro.statement}</h2>
+        <dl class="grow__facts">
+          {
+            s.intro.facts.map((f) => (
+              <div class:list={{ "is-lead": f.lead }}>
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="grow__actions">
+          <button class="btn btn--inverse" type="button" data-copy={contact.email} data-copied={s.intro.copied}>{s.intro.copy}</button>
+          <a class="btn btn--ghost-inverse" href={routes.about[lang]}>{s.intro.more}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section work" id="cases">
+    <div class="wrap">
+      <div class="work__head">
+        <Scribble text={s.work.label} />
+        <h2 class="work__title">{s.work.title}<sup class="work__count">(03)</sup></h2>
+      </div>
+      <CaseCards lang={lang} stack soon />
+    </div>
+  </section>
+
+  {features.systemPanel && <SystemSection lang={lang} />}
+  <section class="section udlabs">
+    <div class="wrap">
+      <div class="udlabs__card" data-udlabs-card>
+        <canvas class="udlabs__dither" aria-hidden="true"></canvas>
+        <div class="udlabs__heading">
+          <h2 class="h2">{s.udlabs.title}</h2>
+        </div>
+        <div class="udlabs__content">
+          <p>{s.udlabs.body}</p>
+          <a class="btn btn--inverse" href={contact.udlabs}>{s.udlabs.link} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Marquee lang={lang} />
+</Base>
+
+<script>
+  import { startDither } from "../scripts/dither";
+  const card = document.querySelector<HTMLElement>("[data-udlabs-card]");
+  const canvas = card?.querySelector<HTMLCanvasElement>(".udlabs__dither");
+  if (card && canvas) startDither(card, canvas);
+</script>

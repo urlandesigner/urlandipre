@@ -1,0 +1,25 @@
+---
+/* Etiqueta curta escrita "à mão", com uma seta desenhada que aponta para o
+   conteúdo seguinte. A seta se desenha quando entra na tela. */
+interface Props { text: string; dir?: "down" | "right"; class?: string }
+const { text, dir = "down", class: cls } = Astro.props;
+---
+
+<span class:list={["scribble", `scribble--${dir}`, cls]} aria-hidden="true">
+  <span class="scribble__text">{text}</span>
+  <svg class="scribble__arrow" viewBox="0 0 64 56" fill="none">
+    {
+      dir === "down" ? (
+        <>
+          <path pathLength="1" d="M6 6c18 2 36 10 38 24 1 6 0 13 0 20" />
+          <path pathLength="1" d="M35 41l9 9 9-9" />
+        </>
+      ) : (
+        <>
+          <path pathLength="1" d="M4 34c10-16 26-24 46-20" />
+          <path pathLength="1" d="M40 6l10 8-8 10" />
+        </>
+      )
+    }
+  </svg>
+</span>

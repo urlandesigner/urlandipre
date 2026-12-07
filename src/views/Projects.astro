@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import CaseCards from "../components/CaseCards.astro";
+import { t, type Lang } from "../data/site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+---
+
+<Base lang={lang} page="projects" title={s.meta.projects.title} description={s.meta.projects.description}>
+  <div class="wrap page-head">
+    <h1 class="display" data-token="type / 3xl">{s.projects.title}</h1>
+    <p class="lede muted">{s.projects.lede}</p>
+  </div>
+  <section class="section" style="padding-top:0">
+    <div class="wrap"><CaseCards lang={lang} eager /></div>
+  </section>
+</Base>

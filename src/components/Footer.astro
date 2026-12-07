@@ -1,0 +1,66 @@
+---
+/* Footer: "Onde trabalhei" (só na home) e o convite final. Ao entrar na tela,
+   o bloco inverte as cores do tema (escuro vira claro e vice-versa). */
+import Scribble from "./Scribble.astro";
+import { contact, routes, t, type Lang } from "../data/site";
+interface Props { lang: Lang; showWork?: boolean; showCta?: boolean }
+const { lang, showWork = false, showCta = true } = Astro.props;
+const s = t(lang);
+const f = s.footer;
+const year = new Date().getFullYear();
+const years = (j: { from: string; to: string }) => (j.from === j.to ? j.from : `${j.from}–${j.to || s.exp.present}`);
+const links: [string, string, boolean][] = [
+  [f.email, `mailto:${contact.email}`, false],
+  ["WhatsApp", contact.whatsapp, true],
+  ["LinkedIn", contact.linkedin, true],
+];
+const social: [string, string][] = [
+  ["UD Labs", contact.udlabs],
+  ["Behance", contact.behance],
+  ["Dribbble", contact.dribbble],
+  ["Instagram", contact.instagram],
+];
+---
+
+<footer class:list={["footer", { "footer--compact": !showCta }]} data-footer data-compact={!showCta ? "" : undefined}>
+  <div class="wrap">
+    {
+      showWork && (
+        <section class="footer__work" aria-labelledby="onde-trabalhei">
+          <h2 class="h1" id="onde-trabalhei">{f.workTitle}</h2>
+          <ol class="worklist">
+            {s.exp.jobs.map((j) => (
+              <li>
+                <span class="worklist__co">{j.co}</span>
+                <span class="worklist__role">{j.role}</span>
+                <span class="worklist__years">{years(j)}</span>
+              </li>
+            ))}
+          </ol>
+          <p><a class="link" href={routes.about[lang]}>{f.more}</a></p>
+        </section>
+      )
+    }
+
+    {
+      showCta && (
+        <div class="footer__cta">
+          <Scribble text={f.label} />
+          <h2 class="footer__big">
+            {f.cta[0]} <em>{f.cta[1]}</em><i class="hero__dot" aria-hidden="true" />
+          </h2>
+          <ul class="footer__links">
+            {links.map(([n, h, ext]) => <li><a href={h} target={ext ? "_blank" : undefined} rel={ext ? "noopener" : undefined}>{n}</a></li>)}
+          </ul>
+        </div>
+      )
+    }
+
+    <div class="footer__base">
+      <ul class="footer__social">
+        {social.map(([n, h]) => <li><a href={h} rel="me noopener" target="_blank">{n}</a></li>)}
+      </ul>
+      <p>© {year}</p>
+    </div>
+  </div>
+</footer>

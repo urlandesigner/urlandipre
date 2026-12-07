@@ -1,0 +1,46 @@
+name: Publicar na Hostinger
+
+# A cada push na v2 (e quando alguém rodar à mão): constrói o site e grava o
+# resultado (dist/) na branch "hostinger". A Hostinger puxa essa branch pela
+# integração Git do hPanel e copia os arquivos para public_html. Não precisa
+# de senha nem segredo: usa o token do próprio GitHub Actions.
+
+on:
+  push:
+    branches: [v2]
+  workflow_dispatch:
+
+concurrency:
+  group: hostinger
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-e-publica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Confere que o build trouxe o .htaccess
+        run: test -f dist/.htaccess
+
+      - name: Grava dist/ na branch hostinger
+        run: |
+          cd dist
+          git init -q -b hostinger
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Build de ${GITHUB_SHA::7} (v2)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" hostinger

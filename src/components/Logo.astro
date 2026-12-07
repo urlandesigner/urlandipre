@@ -1,0 +1,19 @@
+---
+/* Logo do site atual (udlabs.com.br): símbolo + "Urlan Dipré", fixo.
+   O texto é contorno (SVG), sem fonte. */
+import icon from "../assets/brand/logo-icon.svg?raw";
+import wordUrlan from "../assets/brand/word-urlandipre.svg?raw";
+interface Props { href: string; label: string }
+const { href, label } = Astro.props;
+const clean = (svg: string) =>
+  svg
+    .replace(/\s(width|height)="[^"]*"/g, "")
+    .replace(/fill="white"/g, 'fill="currentColor"')
+    .replace("<svg", '<svg aria-hidden="true" focusable="false"');
+---
+
+<a class="logo" href={href}>
+  <span class="sr-only">{label}</span>
+  <span class="logo__icon" set:html={clean(icon)} />
+  <span class="logo__word" set:html={clean(wordUrlan)} />
+</a>
