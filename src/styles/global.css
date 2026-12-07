@@ -915,8 +915,8 @@ main { padding-top: var(--header-offset); }
   padding-bottom: max(var(--space-5), var(--safe-bottom));
   background: var(--bg); color: var(--text);
   /* as cores do tema são animadas como variáveis: fundo e textos clareiam juntos, sem piscar */
-  transition: --bg 0.7s var(--ease-flip), --surface 0.7s var(--ease-flip), --line 0.7s var(--ease-flip), --text 0.7s var(--ease-flip),
-    --muted 0.7s var(--ease-flip), --accent 0.7s var(--ease-flip), --on-accent 0.7s var(--ease-flip);
+  transition: --bg 0.3s var(--ease-flip), --surface 0.3s var(--ease-flip), --line 0.3s var(--ease-flip), --text 0.3s var(--ease-flip),
+    --muted 0.3s var(--ease-flip), --accent 0.3s var(--ease-flip), --on-accent 0.3s var(--ease-flip);
   --ease-flip: cubic-bezier(.44, 0, .56, 1);
 }
 :root[data-theme="dark"] :is(.footer[data-flip="true"], .header[data-over="footer"]) {
